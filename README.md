@@ -54,6 +54,8 @@ python -m unittest discover -s tests -v
 
 Browser UI checks additionally use Playwright and Node.js. The full original mapping-dependent test suite is retained for transparency; it requires the compatible external registry and reviewed evidence files. Tests exercising those dependencies are not expected to pass in a bare checkout. Manual diagnostics may fetch live data.
 
+**Snapshot verification (January 2027):** Python/JavaScript syntax and JSON validation passed. The Flask home and guide routes returned HTTP 200 with no API key. A self-contained selection of 151 offline tests passed (annual margins/revenue, balance-history presentation, cash flow, disclosures, feature switch, financial tabs, TTM growth, guide, index discovery, margin, Marketstack, AI opt-in, partial-stock handling and Yahoo transport). The complete 226-test run was not green: it reported 3 failures and 42 errors, principally missing registry/evidence, a browser executable unavailable on the test host, and two P/E assertions. These are retained as known development limitations; live provider accuracy and browser automation have not been end-to-end verified in this snapshot.
+
 - [Financial attributes and calculations](docs/FINANCIAL_ATTRIBUTES.md)
 - [SEC data storage and caching](docs/SEC_STORAGE.md)
 - [Filing insights](docs/FILING_INSIGHTS.md)
