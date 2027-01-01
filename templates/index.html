@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='analysis.css', v='annual-history-trends') }}">
+    <script defer src="{{ url_for('static', filename='analysis.js', v='20261123-five-tabs') }}"></script>
+</head>
+<body>
+{% set metric_explanations = {'operating_margin': 'Shows how much operating profit the company keeps before interest and taxes. A higher margin means more operating profit from its sales', 'ca_cl_ratio': 'Shows the ratio of short-term assets to short-term liabilities.'} %}
+{% macro margin_badge(result) -%}
+    {% set value = result.get('operating_margin', 'N/A') %}
+    <span class="status-label {% if value is number %}{% if value > 15 %}status-good{% elif value >= 7 %}status-warning{% else %}status-danger{% endif %}{% else %}status-neutral{% endif %}" data-tooltip="{{ metric_explanations.operating_margin }}.{% if result.get('operating_margin_period') == 'TTM' and value is number %} TTM ending {{ result.get('operating_margin_period_end', 'N/A') }}.{% if result.get('operating_margin_provider') %} Source {{ result.operating_margin_provider }}.{% endif %}{% else %} N/A: four complete consecutive quarters of matching operating income and revenue are required.{% endif %}" tabindex="0">{{ value if value is number else 'N/A' }}{% if value is number %}%{% endif %}</span>
+{%- endmacro %}
+
+{% set annual_trend_labels = {
+    'up': 'Increased from the previous fiscal year.',
+    'down': 'Declined from the previous fiscal year.',
+    'continued-decline': 'Declined for at least two consecutive fiscal years.',
+    'favorable-decline': 'Decreased from the previous fiscal year.',
+    'unfavorable-increase': 'Increased from the previous fiscal year.',
+    'continued-increase': 'Increased for at least two consecutive fiscal years.',
+    'starting': 'Starting value in this table.'
+} %}
+{% set ttm_trend_labels = {
+    'up': 'Increased from the same TTM period a year earlier.',
+    'down': 'Declined from the same TTM period a year earlier.',
+    'continued-decline': 'Declined in two consecutive year-over-year TTM comparisons.',
+    'favorable-decline': 'Decreased from the same TTM period a year earlier.',
+    'unfavorable-increase': 'Increased from the same TTM period a year earlier.',
+    'continued-increase': 'Increased in two consecutive year-over-year TTM comparisons.'
+} %}
+{% set fiscal_comparison_labels = {
+    'up': 'Increased', 'down': 'Decreased', 'continued-decline': 'Decreased',
+    'favorable-decline': 'Decreased', 'unfavorable-increase': 'Increased', 'continued-increase': 'Increased'
+} %}
+{% macro annual_trend_attributes(trend, tooltip='', ttm=false, fiscal_end=none) -%}
+{%- if trend %} class="annual-trend-{{ trend }}"{% endif -%}
+{%- if trend or tooltip or fiscal_end %} data-tooltip="
+{%- if fiscal_end -%}
+    {{ fiscal_comparison_labels.get(trend, 'Unchanged') }} compared with the fiscal year ending {{ fiscal_end }}. The periods may overlap.
+    {%- if trend in ('continued-decline', 'continued-increase') %} The preceding annual comparison moved in the same direction.{% endif %}
+    {{- ' ' if tooltip -}}
+{%- elif trend -%}
+    {{ (ttm_trend_labels if ttm else annual_trend_labels)[trend] }}{{ ' ' if tooltip }}
+{%- endif -%}
+{{ tooltip }}" tabindex="0"{% endif -%}
+{%- endmacro %}
+
+{% include '_app_header.html' %}
+<main class="workspace" data-analysis-token="{{ token or '' }}">
+    <form method="POST" class="analysis-form" id="analysisForm">
+        <div class="ticker-input-wrap">
+            <label for="tickers" class="sr-only">Stock tickers separated by commas</label>
+            <input id="tickers" name="tickers" type="text" value="" placeholder="Enter tickers, e.g. AAPL, NVDA, MSFT" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tickerHistoryList">
+            <div id="tickerHistoryList" class="ticker-history-menu" role="listbox" aria-label="Recent ticker searches" hidden></div>
+        </div>
+        <button type="submit" class="button primary">Analyze</button>
+        <button type="button" class="button" onclick="clearAllFilters()">Clear filters</button>
+        <button type="button" class="button quiet" onclick="window.location.replace('/')">Refresh</button>
+    </form>
+{% if results %}
+{% set columns = [
+    ('ticker','Company','text',false,false),
+    ('difference_percent','From 52-week high','numeric',true,false),
+    ('operating_margin','Op. margin (TTM)','numeric',true,false),
+    ('ca_cl_ratio','Current ratio','numeric',false,false),
+    ('fcf_trend','FCF trend','text',false,false),
+    ('company_name','Company name','text',false,true),
+    ('current_price','Current price','numeric',false,true),
+    ('high_52week','52-week high','numeric',false,true),
+    ('trailing_pe','P/E (TTM)','numeric',false,true),
+    ('current_assets','Current assets','numeric',false,true),
+    ('current_liabilities','Current liabilities','numeric',false,true),
+    ('operating_income','Operating income','numeric',false,true),
+    ('total_revenue','Total revenue','numeric',false,true),
+    ('fcf_2025','Latest FCF','numeric',false,true),
+    ('fcf_2024','Prior FCF','numeric',false,true),
+    ('fcf_2023','Earlier FCF','numeric',false,true)
+] %}
+<div class="analysis-layout has-panel" id="analysisLayout">
+    <section class="comparison-card" aria-label="Stock comparison">
+        <div class="card-heading"><h2>Your comparison</h2><span class="muted" id="resultCount" aria-live="polite">{{ results | length }} companies</span></div>
+        <div class="table-toolbar"><p class="muted">Select a company to explore its financial history.</p><button type="button" class="button small" onclick="toggleFinancialColumns(this)" aria-pressed="false">Show detailed columns</button></div>
+        <div class="table-scroll">
+            <table id="stockTable" class="comparison-table">
+                <thead><tr>
+                {% for key,label,kind,percent,detailed in columns %}
+                    <th scope="col" data-key="{{ key }}" data-type="{{ kind }}" data-percent="{{ 'true' if percent else 'false' }}" class="{% if detailed %}financial-detail{% endif %}" aria-sort="none">
+                        <div class="column-heading"><button type="button" class="sort-button" {% if key in metric_explanations %}data-tooltip="{{ metric_explanations[key] }}"{% endif %} onclick="sortTable({{ loop.index0 }})">{{ label }}<span aria-hidden="true" class="sort-mark">&#8597;</span></button><button type="button" class="filter-icon" data-column="{{ loop.index0 }}" onclick="toggleFilter(event, {{ loop.index0 }})" aria-label="Filter {{ label }}" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></button></div>
+                    </th>
+                {% endfor %}
+                </tr></thead>
+                <tbody>
+                {% for result in results %}
+                    {% set row_index = loop.index0 %}
+                    {% set latest = result.get('pe_history', []) | first %}
+                    <tr data-company-index="{{ row_index }}">
+                    {% for key,label,kind,percent,detailed in columns %}
+                        {% set value = result.get(key, 'N/A') %}{% if key == 'operating_margin' and (result.get('operating_margin_period') != 'TTM' or value is not number) %}{% set value = 'N/A' %}{% endif %}
+                        <td data-key="{{ key }}" data-sort-value="{{ value }}" class="{% if detailed %}financial-detail{% endif %}" {% if key == 'difference_percent' %}data-tooltip="52-week high: {% if result.get('high_52week') is number %}{{ '%.2f' | format(result.high_52week) }}{% else %}N/A{% endif %}{% if result.get('quote_currency', 'USD') != 'N/A' %} {{ result.get('quote_currency', 'USD') }}{% endif %}{% if result.get('price_source') and value is number %} · {{ result.price_source }}{% if result.get('price_as_of') %} · {{ result.price_as_of }}{% endif %}{% endif %}" tabindex="0"{% elif key in ('current_price', 'high_52week') and result.get('price_source') and value is number %}data-tooltip="{{ result.price_source }}{% if result.get('price_as_of') %} · {{ result.price_as_of }}{% endif %}" tabindex="0"{% endif %}>
+                        {% if key == 'ticker' %}
+                            <button type="button" class="company-select" data-company-index="{{ row_index }}" onclick="openCompany({{ row_index }})" aria-controls="companyPanel" aria-expanded="false" title="{{ result.get('company_description', '') }}"><span class="monogram" aria-hidden="true">{{ result.ticker[:1] }}</span><span>{% set margin = result.get('operating_margin') %}{% set ratio = result.get('ca_cl_ratio') %}{% set good_count = (1 if result.get('operating_margin_period') == 'TTM' and margin is number and margin > 15 else 0) + (1 if ratio is number and ratio >= 1 else 0) + (1 if result.get('fcf_trend') == 'GOOD' else 0) %}<span class="ticker ticker-indicator status-{{ 'good' if good_count == 3 else 'warning' if good_count == 2 else 'danger' }}" data-good-count="{{ good_count }}">{{ result.ticker }}</span><span class="company-name">{{ result.company_name }}</span>{% if result.get('data_error') %}<span class="company-data-note" title="{{ result.data_error }}">N/A</span>{% endif %}</span></button>
+                        {% elif key == 'operating_margin' %}
+                            {{ margin_badge(result if value is number else {'operating_margin': value}) }}
+                        {% elif key == 'ca_cl_ratio' %}
+                            <span{% if value == 'N/A' %} class="status-label status-neutral"{% endif %} data-tooltip="{{ metric_explanations.ca_cl_ratio }}" tabindex="0">{{ value }}</span>
+                        {% elif key == 'fcf_trend' %}
+                            <span class="status-label {% if value == 'GOOD' %}status-good{% else %}status-neutral{% endif %}" title="{{ value }}">{{ value if value in ['GOOD','NOT GOOD','NOT IDEAL'] else 'N/A' }}</span>
+                        {% else %}
+                            <span{% if value == 'N/A' %} class="status-label status-neutral"{% endif %}{% if key in ['operating_income','operating_margin'] %} title="Income source: {{ result.get('operating_income_source', 'N/A') }}"{% elif key == 'total_revenue' %} title="Revenue source: {{ result.get('total_revenue_source', 'N/A') }}"{% endif %}>{{ value }}{% if percent and value is number %}%{% endif %}{% if key == 'trailing_pe' and value is number %}&times;{% endif %}</span>
+                        {% endif %}
+                        </td>
+                    {% endfor %}
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="no-results" id="noResults" hidden>No companies match your filters. <button type="button" class="text-button" onclick="clearAllFilters()">Clear filters</button></div>
+    </section>
+    <aside id="companyPanel" class="company-panel" aria-label="Selected company details"><div id="companyPanelContent"></div></aside>
+</div>
+<div id="filterPopup" class="filter-popup" role="dialog" aria-label="Column filter" aria-hidden="true" hidden></div>
+{% for result in results %}
+    {% set index = loop.index0 %}
+    {% set history = result.get('pe_history', []) %}
+    {% set latest = history | first %}
+    <template id="company-details-{{ index }}">
+        <div class="detail-header">
+            <span class="monogram large" aria-hidden="true">{{ result.ticker[:1] }}</span>
+            <div class="detail-company"><h2>{{ result.company_name }}</h2><p class="muted">{{ result.ticker }}{% if latest and latest.eps_date != 'N/A' %} &middot; Latest FY {{ latest.eps_date }}{% endif %}</p></div>
+            <div class="detail-price"><span class="muted"{% if result.get('price_source') and result.get('current_price') is number %} data-tooltip="{{ result.price_source }}{% if result.get('price_as_of') %} · {{ result.price_as_of }}{% endif %}" tabindex="0"{% endif %}>{{ 'Latest close' if result.get('price_is_eod') else 'Current price' }}{% if result.get('quote_currency', 'USD') != 'N/A' %} ({{ result.get('quote_currency', 'USD') }}){% endif %}</span><strong>{% if result.get('current_price') is number %}{{ '%.2f' | format(result.current_price) }}{% else %}N/A{% endif %}</strong></div>
+            <button type="button" class="close-panel" onclick="closeCompanyPanel()" aria-label="Close company details">&times;</button>
+        </div>
+        {% set assets = result.get('sec_assets') %}
+        <div class="detail-tabs" role="tablist" aria-label="{{ result.ticker }} financial details">
+            {% for tab,label in [('profit','Sales & profit'),('cash','Cash & investment'),('liquidity','Assets & liquidity'),('debt','Debt & interest'),('valuation','Valuation')] %}
+            <button type="button" role="tab" id="company-{{ index }}-tab-{{ tab }}" class="detail-tab" data-tab="{{ tab }}" aria-controls="company-{{ index }}-{{ tab }}" aria-selected="{{ 'true' if tab == 'profit' else 'false' }}">{{ label }}</button>
+            {% endfor %}
+        </div>
+        <section role="tabpanel" class="detail-section" id="company-{{ index }}-profit" aria-labelledby="company-{{ index }}-tab-profit" data-panel="profit">
+            <div class="section-heading"><h3>Revenue &amp; profit</h3></div>
+            {% set income_source = result.get('income_statement_source', 'Yahoo Finance') %}
+            {% set income_currency = result.get('income_statement_currency', result.get('financial_currency', 'N/A')) %}
+            {% if income_currency != 'N/A' %}<p class="muted">Financial statement amounts: {{ income_currency }}.</p>{% endif %}
+            <div class="detail-table-scroll"><table class="growth-history-table">
+                <thead><tr><th scope="col">Period</th><th scope="col" data-tooltip="Sales before deducting expenses." tabindex="0">Revenue</th><th scope="col" data-tooltip="Revenue minus costs of running the business, before interest and taxes." tabindex="0">Operating income</th><th scope="col" data-tooltip="Final profit after interest, taxes and other non-operating gains or losses." tabindex="0">Net income</th></tr></thead>
+                <tbody>
+                    {% set ttm_available = result.get('financial_period') == 'TTM' %}
+                    <tr class="ttm-row"><th scope="row">TTM{% if ttm_available %}<span class="growth-period-end">Ending {{ result.get('financial_period_end', 'N/A') }}</span>{% endif %}</th>
+                        {% for field in ['total_revenue', 'operating_income', 'net_income'] %}
+                            {% set amount = result.get(field, 'N/A') if ttm_available else 'N/A' %}
+                            {% set trend = result.get('ttm_trends', {}).get(field) if amount != 'N/A' else none %}
+                            {% set tooltip %}{% if amount != 'N/A' %}Source: {{ result.get(field ~ '_provider', income_source) }} income statements, {{ result.get(field ~ '_source', 'N/A') }}. Four complete consecutive quarters ending {{ result.get('financial_period_end', 'N/A') }}.{% else %}Four complete consecutive quarters are required for this metric. Annual figures are not substituted.{% endif %}{% endset %}
+                            <td data-metric="{{ field }}"{{ annual_trend_attributes(trend, tooltip, ttm=true, fiscal_end=result.get('ttm_fiscal_comparisons', {}).get(field)) }}>{{ amount }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% for item in result.get('operating_margin_history', []) %}
+                    <tr class="annual-row"><th scope="row" data-tooltip="{% if item.get('income_period_provider', income_source) == 'SEC' %}SEC financial year-end: {{ item.get('operating_margin_period_end', 'N/A') }}.{% else %}Yahoo annual statement date: {{ item.get('annual_statement_date', item.get('operating_margin_period_end', 'N/A')) }}. {% if item.get('financial_year_end_confirmed') %}Financial year-end matched to the existing SEC annual EPS period.{% else %}Exact financial year-end day is not confirmed; the statement year is shown.{% endif %}{% endif %}" tabindex="0">{% set period_end = item.get('operating_margin_period_end', 'N/A') %}{% if period_end != 'N/A' %}FY {{ period_end if item.get('financial_year_end_confirmed') else period_end[:4] }}{% else %}N/A{% endif %}</th>
+                        {% for field in ['total_revenue', 'operating_income', 'net_income'] %}
+                        {% set trend = item.get('annual_trends', {}).get(field) %}
+                        {% set source = 'Source: ' ~ item.get(field ~ '_provider', income_source) ~ ' annual income statement, ' ~ item.get(field ~ '_source', 'N/A') ~ '.' %}
+                        <td data-metric="{{ field }}"{% if trend %} class="annual-trend-{{ trend }}" data-tooltip="{{ annual_trend_labels[trend] }} {{ source }}" tabindex="0"{% else %} title="{{ source }}"{% endif %}>{{ item.get(field, 'N/A') }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% else %}{% for unused in range(3) %}<tr class="annual-row"><th scope="row">N/A</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>{% endfor %}{% endfor %}
+                </tbody>
+            </table></div>
+            <p class="muted growth-source">Source: {{ income_source }} income statements.{% if result.get('income_statement_has_local_gaps') %} Hover over values to see where local Yahoo Finance data filled a gap.{% endif %} TTM uses four complete consecutive quarters; annual rows use each financial year's statement. Missing amounts show N/A.</p>
+            {% set insights = result.get('filing_insights') %}{% set disclosure_category = 'growth_profitability' %}{% include '_filing_insights.html' %}
+        </section>
+        <section role="tabpanel" class="detail-section" id="company-{{ index }}-cash" aria-labelledby="company-{{ index }}-tab-cash" data-panel="cash" hidden>
+            {% if result.get('financial_currency', 'N/A') != 'N/A' %}<p class="muted">Financial statement amounts: {{ result.financial_currency }}{% if result.get('quote_currency', 'N/A') != 'N/A' and result.quote_currency != result.financial_currency %}. Share-price quote: {{ result.quote_currency }}{% endif %}.</p>{% endif %}
+            <div class="section-heading cash-generation-heading"><h3>Cash generation &amp; investment</h3></div>
+            {% set cash_generation = result.get('cash_generation') or {} %}
+            {% set cash_ttm = cash_generation.get('ttm') or {} %}
+            {% set cash_fields = ['operating_cash_flow', 'cash_capital_expenditure', 'free_cash_flow_remaining', 'capex_to_operating_cash_flow'] %}
+            <div class="detail-table-scroll"><table class="cash-generation-table">
+                <thead><tr><th scope="col">Period</th><th scope="col" data-tooltip="Cash generated by running the business." tabindex="0">Operating cash flow</th><th scope="col" data-tooltip="Cash spent on long-term assets, such as equipment and facilities. Shown as a positive spending amount." tabindex="0">Cash <br>CapEx</th><th scope="col" data-tooltip="Operating cash flow minus cash capital expenditure, using the same reporting period." tabindex="0">FCF Remaining</th><th scope="col" data-tooltip="The proportion of operating cash consumed by capital spending. Calculated as cash capital expenditure divided by operating cash flow, expressed as a percentage. Zero operating cash flow: Not meaningful. Negative operating cash flow: Outflow." tabindex="0">CapEx / OCF</th></tr></thead>
+                <tbody>
+                    <tr class="ttm-row"><th scope="row">TTM{% if cash_ttm.get('period_end', 'N/A') != 'N/A' %}<span class="growth-period-end">Ending {{ cash_ttm.period_end }}</span>{% endif %}</th>
+                        {% for field in cash_fields %}
+                            {% set value = cash_ttm.get(field, 'N/A') %}
+                            {% set trend = cash_ttm.get('ttm_trends', {}).get(field) %}
+                            {% set tooltip %}{% if value == 'N/A' %}Four complete consecutive quarters are required for this metric. Annual figures are not substituted. Missing amounts are not zero.{% elif value == 'Operating cash outflow' %}Operating cash flow is negative for this reporting period.{% endif %}{% endset %}
+                            <td data-metric="{{ field }}"{{ annual_trend_attributes(trend, tooltip, ttm=true, fiscal_end=cash_ttm.get('ttm_fiscal_comparisons', {}).get(field)) }}>{{ 'Outflow' if value == 'Operating cash outflow' else value }}{% if field == 'capex_to_operating_cash_flow' and value is number %}%{% endif %}</td>
+                        {% endfor %}
+                    </tr>
+                    {% for item in cash_generation.get('annual', []) %}
+                    <tr class="annual-row"><th scope="row" data-tooltip="Yahoo annual cash-flow statement date: {{ item.get('period_end', 'N/A') }}. Annual cash-flow values use this same statement column; exact financial year-end day is not independently confirmed." tabindex="0">{% if item.get('period_end', 'N/A') != 'N/A' %}FY {{ item.period_end[:4] }}{% else %}N/A{% endif %}</th>
+                        {% for field in cash_fields %}
+                        {% set value = item.get(field, 'N/A') %}
+                        {% set trend = item.get('annual_trends', {}).get(field) %}
+                        <td data-metric="{{ field }}"{% if trend %} class="annual-trend-{{ trend }}" data-tooltip="{{ annual_trend_labels[trend] }}" tabindex="0"{% elif value == 'Operating cash outflow' %} data-tooltip="Operating cash flow is negative for this reporting period." tabindex="0"{% endif %}>{{ 'Outflow' if value == 'Operating cash outflow' else value }}{% if field == 'capex_to_operating_cash_flow' and value is number %}%{% endif %}</td>
+                        {% endfor %}
+                    </tr>
+                    {% else %}{% for unused in range(3) %}<tr class="annual-row"><th scope="row">N/A</th>{% for field in cash_fields %}<td>N/A</td>{% endfor %}</tr>{% endfor %}{% endfor %}
+                </tbody>
+            </table></div>
+            <p class="muted growth-source">Source: Yahoo Finance cash-flow statements. TTM requires four complete consecutive quarters for each input. Free cash flow remaining is calculated from the amounts above; the annual FCF history below uses provider-reported FCF.</p>
+            <div class="section-heading fcf-heading"><h3>Annual free cash flow</h3></div>
+            <dl class="detail-values"><div><dt>FCF trend</dt><dd>{{ result.get('fcf_trend','N/A') }}</dd></div>{% if result.get('fcf_periods') %}{% for period in result.fcf_periods %}<div><dt>{{ period.year }}</dt><dd>{{ period.value }}</dd></div>{% endfor %}{% else %}{% for key,label in [('fcf_2025','Latest available year'),('fcf_2024','Previous year'),('fcf_2023','Earlier year')] %}<div><dt>{{ label }}</dt><dd>{{ result.get(key,'N/A') }}</dd></div>{% endfor %}{% endif %}</dl>
+            {% set insights = result.get('filing_insights') %}{% set disclosure_category = 'cash_debt' %}{% include '_filing_insights.html' %}
+        </section>
+        <section role="tabpanel" class="detail-section" id="company-{{ index }}-liquidity" aria-labelledby="company-{{ index }}-tab-liquidity" data-panel="liquidity" hidden>
+            <div class="section-heading"><h3>Short-term liquidity</h3></div>
+            {% if result.get('financial_currency', 'N/A') != 'N/A' %}<p class="muted">Financial statement amounts: {{ result.financial_currency }}{% if result.get('quote_currency', 'N/A') != 'N/A' and result.quote_currency != result.financial_currency %}. Share-price quote: {{ result.quote_currency }}{% endif %}.</p>{% endif %}
+            <dl class="detail-values"><div><dt>Current assets</dt><dd>{{ result.get('current_assets','N/A') }}</dd></div><div><dt>Current liabilities</dt><dd>{{ result.get('current_liabilities','N/A') }}</dd></div><div><dt data-tooltip="{{ metric_explanations.ca_cl_ratio }}" tabindex="0">Current ratio</dt><dd>{{ result.get('ca_cl_ratio','N/A') }}</dd></div></dl>
+            <section class="asset-snapshot">
+                <div class="section-heading assets-heading"><h3>Assets &amp; cash snapshot</h3></div>
+                {% set assets = result.get('sec_assets') %}
+                {% if assets %}
+                <p class="muted">{{ assets.as_of }} · {{ assets.currency }} · <a class="text-button" href="{{ assets.source_url }}">SEC filing</a></p>
+                {% endif %}
+                <dl class="detail-values">
+                    {% for field, label in [('total_assets', 'Total assets'), ('current_assets', 'Current assets (SEC)'), ('noncurrent_assets', 'Noncurrent assets'), ('cash_and_equivalents', 'Cash and cash equivalents')] %}
+                    <div><dt{% if field == 'noncurrent_assets' %} data-tooltip="Total assets minus current assets from the same SEC balance sheet." tabindex="0"{% endif %}>{{ label }}</dt><dd>{{ assets.display[field] if assets else 'N/A' }}</dd></div>
+                    {% endfor %}
+                </dl>
+            </section>
+            {% set insights = result.get('filing_insights') %}{% set disclosure_category = 'cash_debt' %}{% include '_filing_insights.html' %}
+        </section>
+        <section role="tabpanel" class="detail-section" id="company-{{ index }}-debt" aria-labelledby="company-{{ index }}-tab-debt" data-panel="debt" hidden>
+            {% if result.get('balance_currency', 'N/A') != 'N/A' %}<p class="muted">Financial statement amounts: {{ result.balance_currency }}{% if result.get('quote_currency', 'N/A') != 'N/A' and result.quote_currency != result.balance_currency %}. Share-price quote: {{ result.quote_currency }}{% endif %}.</p>{% endif %}
+            <div class="section-heading assets-history-heading"><h3>Assets &amp; debt history</h3></div>
+            {% set balance_history = result.get('balance_history', []) %}
+            {% set oldest_balance = balance_history | selectattr('period_end') | rejectattr('period_end', 'equalto', 'N/A') | list | last %}
+            <div class="detail-table-scroll"><table class="balance-history-table">
+                <thead><tr><th scope="col">Financial year</th><th scope="col" data-tooltip="Everything the company owns or controls, as reported on its balance sheet." tabindex="0">Total assets</th><th scope="col" data-tooltip="Current and noncurrent borrowings plus finance lease liabilities, counting each obligation once. Operating lease liabilities are separate. This is different from total liabilities." tabindex="0">Total debt</th><th scope="col" data-tooltip="Total assets divided by total debt from the same balance-sheet date, expressed as a multiple. A zero debt balance makes the ratio not applicable and is shown as N/A." tabindex="0">Assets / Debt</th></tr></thead>
+                <tbody>{% for item in balance_history %}
+                    <tr><th scope="row" data-tooltip="SEC annual balance-sheet date: {{ item.get('period_end', 'N/A') }}. Currency: {{ item.get('currency', 'N/A') }}. Total debt includes borrowings and finance leases. Operating leases are separate." tabindex="0">{% if item.get('period_end', 'N/A') != 'N/A' %}FY {{ item.period_end[:4] }}{% else %}N/A{% endif %}</th>
+                        {% set trends = item.get('annual_trends', {}) %}
+                        {% for field in ['total_assets', 'total_debt', 'assets_to_debt'] %}
+                            {% set value = item.get(field, 'N/A') %}
+                            {% set trend = trends.get(field) %}
+                            {% if not trend and item is sameas(oldest_balance) and value not in ('N/A', none) %}
+                                {% set trend = 'starting' %}
+                            {% endif %}
+                            <td data-metric="{{ field }}"{{ annual_trend_attributes(trend) }}>{% if field == 'assets_to_debt' and value is number %}{{ '%.2f' | format(value) }}×{% else %}{{ value }}{% endif %}</td>
+                        {% endfor %}
+                    </tr>
+                {% else %}{% for unused in range(3) %}<tr><th scope="row">N/A</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>{% endfor %}{% endfor %}</tbody>
+            </table></div>
+            <p class="muted growth-source">Figures use available SEC standard data. Total debt includes borrowings and finance leases.</p>
+            <section class="debt-snapshot">
+                <div class="section-heading assets-heading"><h3>Borrowing balances</h3></div>
+                {% if assets %}<p class="muted">SEC snapshot: {{ assets.as_of }} · {{ assets.currency }} · <a class="text-button" href="{{ assets.source_url }}">SEC filing</a></p>{% endif %}
+                {% set borrowings = assets.get('borrowings') if assets else none %}
+                <dl class="detail-values borrowing-balances-grid">
+                    <div><dt{% if borrowings and not borrowings.reconciled %} data-tooltip="Based on {{ borrowings.basis }}." tabindex="0"{% endif %}>{{ 'Total borrowings' if borrowings and borrowings.reconciled else 'Identified borrowings' }}</dt><dd{% if not borrowings %} data-tooltip="No borrowing amount is available for this reporting date." tabindex="0"{% endif %}>{{ borrowings.display_amount if borrowings else 'N/A' }}</dd></div>
+                    <div><dt data-tooltip="The borrowing amount above divided by total assets from the same SEC balance sheet." tabindex="0">Borrowings / total assets</dt><dd>{{ borrowings.display_ratio if borrowings else 'N/A' }}</dd></div>
+                    {% set total_debt = assets.get('total_debt') or {} if assets else {} %}
+                    <div class="total-debt-row"><dt data-tooltip="Current and noncurrent borrowings plus finance lease liabilities, counting each obligation once. Operating lease liabilities are separate." tabindex="0">Total debt</dt><dd{% if not total_debt.get('reconciled') %} data-tooltip="Required debt balances are missing or do not reconcile." tabindex="0"{% endif %}>{{ total_debt.get('display_amount', 'N/A') }}</dd></div>
+                    {% set net_debt = result.get('net_debt') or {} %}
+                    {% set operating = assets.get('lease_balances', {}).get('operating', {}) if assets else {} %}
+                    <div class="operating-leases-row"><dt data-tooltip="Recognised operating lease liabilities, shown separately from total debt." tabindex="0">Operating lease liabilities</dt><dd>{{ operating.get('display_amount', 'N/A') }}</dd></div>
+                    <div class="net-debt-row"><dt data-tooltip="Total debt minus cash and cash equivalents." tabindex="0">Net debt</dt><dd>{{ net_debt.get('display_amount', 'N/A') }}{% if net_debt.get('is_net_cash') %} (net cash){% endif %}</dd></div>
+                </dl>
+                {% if borrowings %}
+                <p class="availability-note">
+                    {% if borrowings.reconciled %}
+                    Borrowings exclude leases. Total debt includes borrowings and finance leases. Operating leases are separate.
+                    {% else %}
+                    Identified borrowings may not reflect total debt.
+                    {% endif %}
+                </p>
+                {% endif %}
+            </section>
+            <div class="section-heading interest-heading"><h3>Interest costs</h3></div>
+            {% set interest_costs = result.get('interest_costs') or {} %}
+            {% if interest_costs.get('currency', 'N/A') != 'N/A' %}<p class="muted">Interest amounts: {{ interest_costs.currency }}.</p>{% endif %}
+            {% macro interest_cells(item, ttm=false) %}
+                {% for field in ['expense', 'capitalized', 'combined'] %}
+                    {% set source = item.get(field ~ '_source') or {} %}
+                    {% set tooltip %}{% if item.get(field ~ '_raw') is number %}{% if field == 'combined' %}Expensed plus capitalized interest for the same complete period. {% endif %}SEC {{ item.get('period', 'N/A') }} period: {{ source.get('start', item.get('start') or 'N/A') }} to {{ source.get('end', item.get('period_end', 'N/A')) }}. Currency: {{ item.get('currency', 'N/A') }}.{% else %}N/A: the required complete period is unavailable. Combined interest requires both components with identical start/end dates and currency. Missing amounts are not zero.{% endif %} Interest incurred differs from cash interest paid.{% endset %}
+                    <td data-metric="{{ field }}_interest"{{ annual_trend_attributes(item.get('ttm_trends' if ttm else 'annual_trends', {}).get(field), tooltip, ttm=ttm, fiscal_end=item.get('ttm_fiscal_comparisons', {}).get(field) if ttm else none) }}>{{ item.get(field, 'N/A') }}</td>
+                {% endfor %}
+            {% endmacro %}
+            <div class="detail-table-scroll"><table class="interest-costs-table">
+                <thead><tr><th scope="col">Period</th><th scope="col" data-tooltip="Interest cost recognized as an expense in the income statement during the stated period." tabindex="0">Expensed interest</th><th scope="col" data-tooltip="Interest added to the cost of qualifying assets during the stated period, rather than expensed immediately." tabindex="0">Capitalized interest</th><th scope="col" data-tooltip="Expensed interest plus capitalized interest covering identical reporting dates and currency. This is interest incurred, not cash interest paid. A missing component is not assumed zero." tabindex="0">Combined interest</th></tr></thead>
+                <tbody>{% set interest_ttm = interest_costs.get('ttm') or {} %}<tr class="ttm-row"><th scope="row">TTM{% if interest_ttm.get('period_end', 'N/A') != 'N/A' %}<span class="growth-period-end">Ending {{ interest_ttm.period_end }}</span>{% endif %}</th>{{ interest_cells(interest_ttm, ttm=true) }}</tr>
+                {% for item in interest_costs.get('annual', []) %}<tr class="annual-row"><th scope="row" data-tooltip="SEC annual period: {{ item.get('start') or 'N/A' }} to {{ item.get('period_end', 'N/A') }}. {{ item.get('currency', 'N/A') }}. {{ item.get('source_url', '') }}" tabindex="0">{% if item.get('period_end', 'N/A') != 'N/A' %}FY {{ item.period_end[:4] }}<span class="growth-period-end">{{ item.period_end }}</span>{% else %}N/A{% endif %}</th>{{ interest_cells(item) }}</tr>
+                {% else %}{% for unused in range(3) %}<tr class="annual-row"><th scope="row">N/A</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>{% endfor %}{% endfor %}</tbody>
+            </table></div>
+            <p class="muted growth-source">Source: SEC filings. Each interest component is shown independently. TTM requires four complete consecutive quarterly observations per component; annual or YTD-only figures are not substituted. Combined interest appears only when both periods match. Missing values show N/A.</p>
+            {% set insights = result.get('filing_insights') %}{% set disclosure_category = 'cash_debt' %}{% include '_filing_insights.html' %}
+        </section>
+        <section role="tabpanel" class="detail-section" id="company-{{ index }}-valuation" aria-labelledby="company-{{ index }}-tab-valuation" data-panel="valuation" hidden>            <div class="section-heading"><h3>Share-price context</h3></div>
+            <dl class="detail-values valuation-price-context"><div><dt>52-week high</dt><dd>{{ result.get('high_52week', 'N/A') }}{% if result.get('quote_currency', 'N/A') != 'N/A' %} {{ result.quote_currency }}{% endif %}</dd></div><div><dt data-tooltip="Current share price minus the 52-week high, divided by that high, expressed as a percentage." tabindex="0">From 52-week high</dt><dd>{{ result.get('difference_percent', 'N/A') }}{% if result.get('difference_percent') is number %}%{% endif %}</dd></div></dl>
+
+            <div class="section-heading"><h3>Valuation &amp; earnings</h3><span class="muted">Five financial years</span></div>
+            <div class="detail-table-scroll"><table class="pe-history-table"><thead><tr><th scope="col">Financial year-end</th><th scope="col" data-tooltip="Closing share price on the financial year-end, or the last trading day before it. Price and EPS use matching stock-split adjustments." tabindex="0">Price (USD)</th><th scope="col" data-tooltip="The share price divided by earnings per share, showing how much investors pay for each $1 of annual earnings. A higher P/E means paying more relative to those earnings." tabindex="0">P/E</th><th scope="col" data-tooltip="The company’s business profit divided by its average number of shares. It reflects profit from the business, not money raised by selling shares" tabindex="0">EPS (USD)</th><th scope="col">EPS growth</th></tr></thead><tbody>
+            {% for item in history %}
+                {% set trends = item.get('annual_trends', {}) %}
+                {% set pe_details %}Price date: {{ item.date }}
+Closing price (USD): {{ item.price }}
+Diluted EPS (USD): {{ item.eps }}{% endset %}
+                <tr>
+                    <td>{{ item.eps_date }}</td>
+                    <td data-metric="price"{{ annual_trend_attributes(trends.get('price'), 'Closing price date: ' ~ item.date) }}>{% if item.get('price') is number %}{{ '%.2f' | format(item.price) }}{% else %}N/A{% endif %}</td>
+                    <td data-metric="pe"{% if trends.get('pe') %}{{ annual_trend_attributes(trends.pe, pe_details) }}{% else %} title="{{ pe_details }}"{% endif %}>{{ item.pe }}</td>
+                    <td data-metric="eps"{{ annual_trend_attributes(trends.get('eps')) }}>{{ item.eps }}</td>
+                    <td data-metric="eps_growth"{{ annual_trend_attributes(trends.get('eps_growth')) }}>{% if item.get('eps_growth') is number %}{{ item.eps_growth }}%{% else %}N/A{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody></table></div>
+            <div class="section-heading current-valuation-heading"><h3>Current valuation</h3></div>
+            <div class="detail-table-scroll"><table class="pe-current-table">
+                <thead><tr><th scope="col">Measure</th><th scope="col" data-tooltip="The same price is used for trailing and forward P/E. {{ result.get('price_source', 'Marketstack') }}. Price date: {{ result.get('pe_quote_date', 'N/A') }}" tabindex="0">Price (USD)</th><th scope="col" data-tooltip="The company’s business profit divided by its average number of shares. It reflects profit from the business, not money raised by selling shares" tabindex="0">EPS (USD)</th><th scope="col" data-tooltip="The share price divided by earnings per share, showing how much investors pay for each $1 of annual earnings. A higher P/E means paying more relative to those earnings." tabindex="0">P/E</th></tr></thead>
+                <tbody>{% for kind,label in [('trailing','Current trailing P/E (TTM)'),('forward','Current Forward P/E')] %}
+                    <tr><th scope="row" data-tooltip="The share price divided by earnings per share, showing how much investors pay for each $1 of annual earnings. A higher P/E means paying more relative to those earnings." tabindex="0">{{ label }}</th>
+                        <td>{% if result.get('pe_price') is number %}{{ '%.2f' | format(result.pe_price) }}{% else %}N/A{% endif %}</td>
+                        <td data-tooltip="{% if kind == 'trailing' %}Actual earnings per share over the past 12 months.{% else %}Forecast earnings per share from Yahoo Finance, not reported historical earnings.{% endif %}" tabindex="0">{% set current_eps = result.get(kind ~ '_eps', 'N/A') %}{% if current_eps is number %}{{ '%.6g' | format(current_eps) }}{% else %}N/A{% endif %}</td>
+                        <td data-tooltip="Calculated from the displayed price and Yahoo Finance EPS in the same currency. Unavailable prices and non-positive or unavailable EPS give N/A." tabindex="0">{{ result.get(kind ~ '_pe', 'N/A') }}</td>
+                    </tr>
+                {% endfor %}</tbody>
+            </table></div>
+            {% set insights = result.get('filing_insights') %}{% set disclosure_category = 'valuation_earnings' %}{% include '_filing_insights.html' %}
+        </section>
+        {% if result.get('data_notes') %}<details class="availability-note"><summary>Data availability</summary><ul>{% for note in result.data_notes %}<li>{{ note }}</li>{% endfor %}</ul></details>{% endif %}
+
+    </template>
+{% endfor %}
+{% else %}
+<section class="welcome"><div class="brand-mark" aria-hidden="true">FA</div><h2>Start with the companies you follow</h2><p class="muted">Enter stock tickers to compare their financial indicators and explore each company's history.</p></section>
+{% endif %}
+{% if results %}
+<section class="summary-box"><h2>Ask a follow-up question</h2><form method="POST" action="/ask" class="question-form"><input type="hidden" name="token" value="{{ token }}"><label for="question" class="sr-only">Question for AI</label><input type="text" id="question" name="question" placeholder="Ask about these companies..." required><button type="submit" class="button primary">Ask AI</button></form></section>
+{% if custom_answer %}<section class="summary-box"><h2>AI answer</h2><div class="ai-content">{{ custom_answer | safe }}</div></section>{% endif %}
+{% endif %}
+</main>
+</body>
+</html>

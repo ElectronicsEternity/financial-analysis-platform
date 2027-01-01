@@ -1,0 +1,2696 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-04",
+  "universe": "S&P 500 plus Nasdaq-100, deduplicated by CIK",
+  "successful_companies": 515,
+  "status": "observed_candidates_only",
+  "policy": "Presence is not consolidated-total verification. Candidate records are not automatic fallback rules or active mappings.",
+  "concepts": {
+    "annual_revenue": [
+      {
+        "tag": "us-gaap:Revenues",
+        "label": "Revenues",
+        "description": "Amount of revenue recognized from goods sold, services rendered, insurance premiums, or other activities that constitute an earning process. Includes, but is not limited to, investment and interest income before deduction of interest expense when recognized as a component of revenue, and sales and trading gain (loss).",
+        "example_ciks": [
+          "0000002969",
+          "0000004127",
+          "0000004904",
+          "0000004962",
+          "0000004977"
+        ],
+        "currencies": [
+          "AFN",
+          "RUB",
+          "USD"
+        ],
+        "company_count": 387,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "label": "Revenue from Contract with Customer, Excluding Assessed Tax",
+        "description": "Amount, excluding tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value added and excise.",
+        "example_ciks": [
+          "0000001800",
+          "0000002488",
+          "0000004127",
+          "0000004281",
+          "0000004904"
+        ],
+        "currencies": [
+          "CNY",
+          "EUR",
+          "USD"
+        ],
+        "company_count": 349,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SalesRevenueNet",
+        "label": "Revenue, Net (Deprecated 2018-01-31)",
+        "description": "Total revenue from sale of goods and services rendered during the reporting period, in the normal course of business, reduced by sales returns and allowances, and sales discounts.",
+        "example_ciks": [
+          "0000001800",
+          "0000002488",
+          "0000002969",
+          "0000004127",
+          "0000006281"
+        ],
+        "currencies": [
+          "EUR",
+          "USD"
+        ],
+        "company_count": 222,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SalesRevenueGoodsNet",
+        "label": "Sales Revenue, Goods, Net (Deprecated 2018-01-31)",
+        "description": "Aggregate revenue during the period from the sale of goods in the normal course of business, after deducting returns, allowances and discounts.",
+        "example_ciks": [
+          "0000002488",
+          "0000004281",
+          "0000006281",
+          "0000012927",
+          "0000014272"
+        ],
+        "currencies": [
+          "EUR",
+          "USD"
+        ],
+        "company_count": 124,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SalesRevenueServicesNet",
+        "label": "Sales Revenue, Services, Net (Deprecated 2018-01-31)",
+        "description": "Aggregate revenue during the period from services rendered in the normal course of business, after deducting allowances and discounts.",
+        "example_ciks": [
+          "0000012927",
+          "0000014272",
+          "0000027904",
+          "0000031791",
+          "0000033185"
+        ],
+        "currencies": [
+          "EUR",
+          "USD"
+        ],
+        "company_count": 96,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+        "label": "Revenue from Contract with Customer, Including Assessed Tax",
+        "description": "Amount, including tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value-added and excise.",
+        "example_ciks": [
+          "0000004281",
+          "0000004904",
+          "0000004962",
+          "0000009389",
+          "0000010456"
+        ],
+        "currencies": [
+          "RUB",
+          "USD"
+        ],
+        "company_count": 72,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueFromRelatedParties",
+        "label": "Revenue from Related Parties",
+        "description": "Amount of revenue, fees and commissions earned from transactions between (a) a parent company and its subsidiaries; (b) subsidiaries of a common parent; (c) an entity and trusts for the benefit of employees, for example, but not limited to, pension and profit-sharing trusts that are managed by or under the trusteeship of the entity's management; (d) an entity and its principal, owners, management, or members of their immediate families; and (e) affiliates.",
+        "example_ciks": [
+          "0000002969",
+          "0000004904",
+          "0000007084",
+          "0000018230",
+          "0000021344"
+        ],
+        "currencies": [
+          "CNY",
+          "USD"
+        ],
+        "company_count": 65,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:EquityMethodInvestmentSummarizedFinancialInformationRevenue",
+        "label": "Equity Method Investment, Summarized Financial Information, Revenue (Deprecated 2020-01-31)",
+        "description": "Amount of revenue from sale of product and rendering of service reported by equity method investee.",
+        "example_ciks": [
+          "0000002969",
+          "0000007084",
+          "0000016918",
+          "0000018230",
+          "0000026172"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 63,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SegmentReportingInformationRevenue",
+        "label": "Segment Reporting Information, Revenue for Reportable Segment (Deprecated 2013-01-31)",
+        "description": "Amount of total revenue for the reportable segments, including revenue from external customers, transactions with other operating segments of the same entity, and (gross) interest revenue. All considered to be \"operating revenue\" for purposes of the taxonomy.",
+        "example_ciks": [
+          "0000002969",
+          "0000004281",
+          "0000004904",
+          "0000010456",
+          "0000021076"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 53,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:EntityWideDisclosureOnGeographicAreasRevenueFromExternalCustomersAttributedToEntitysCountryOfDomicile",
+        "label": "Disclosure on Geographic Areas, Revenue from External Customers Attributed to Entity's Country of Domicile (Deprecated 2013-01-31)",
+        "description": "Revenues from external customers attributed to the entity's country of domicile.",
+        "example_ciks": [
+          "0000004281",
+          "0000006951",
+          "0000014272",
+          "0000014693",
+          "0000021076"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 42,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OtherSalesRevenueNet",
+        "label": "Other Revenue, Net (Deprecated 2018-01-31)",
+        "description": "Amount, after sales adjustments, returns, allowances, and discounts, of revenue classified as other.",
+        "example_ciks": [
+          "0000004904",
+          "0000014272",
+          "0000027904",
+          "0000059478",
+          "0000072903"
+        ],
+        "currencies": [
+          "RUB",
+          "USD"
+        ],
+        "company_count": 42,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenuesFromTransactionsWithOtherOperatingSegmentsOfSameEntity",
+        "label": "Segment Reporting Information, Intersegment Revenue (Deprecated 2013-01-31)",
+        "description": "Amount of revenue from transactions with other operating segments of the same entity.",
+        "example_ciks": [
+          "0000004281",
+          "0000004904",
+          "0000007084",
+          "0000008818",
+          "0000012927"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 42,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OperatingLeasesIncomeStatementLeaseRevenue",
+        "label": "Operating Leases, Income Statement, Lease Revenue",
+        "description": "The total amount of revenue recognized for the period from operating leases, including minimum lease revenue, contingent revenue, percentage revenue and sublease revenue.",
+        "example_ciks": [
+          "0000005272",
+          "0000019617",
+          "0000034903",
+          "0000035527",
+          "0000040545"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 39,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:EntityWideDisclosureOnGeographicAreasRevenueFromExternalCustomersAttributedToForeignCountries",
+        "label": "Disclosure on Geographic Areas, Revenue from External Customers Attributed to Foreign Countries (Deprecated 2013-01-31)",
+        "description": "Revenues from external customers attributed to all foreign countries in total from which the entity derives revenues.",
+        "example_ciks": [
+          "0000004281",
+          "0000021076",
+          "0000040704",
+          "0000045012",
+          "0000050863"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 35,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OperatingLeasesIncomeStatementSubleaseRevenue",
+        "label": "Operating Leases, Income Statement, Sublease Revenue",
+        "description": "The amount of revenue recognized for the period under subleasing arrangements.",
+        "example_ciks": [
+          "0000012927",
+          "0000019617",
+          "0000038777",
+          "0000047217",
+          "0000049071"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 31,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueNotFromContractWithCustomer",
+        "label": "Revenue Not from Contract with Customer",
+        "description": "Amount of revenue that is not accounted for under Topic 606.",
+        "example_ciks": [
+          "0000007084",
+          "0000049196",
+          "0000072741",
+          "0000107263",
+          "0000732712"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 26,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SegmentReportingInformationRevenueFromExternalCustomers",
+        "label": "Segment Reporting Information, Revenue from External Customers (Deprecated 2011-01-31)",
+        "description": "Amount of revenue from external customers for the reportable segment. Such disclosure is presented if the amount is: (a) included in the measure of segment profit or loss reviewed by the chief operating decision maker or (b) otherwise regularly provided to the chief operating decision maker, even if not included in that measure of segment profit or loss.",
+        "example_ciks": [
+          "0000004904",
+          "0000006951",
+          "0000007084",
+          "0000026172",
+          "0000040545"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 25,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:InterestRevenueExpenseNet",
+        "label": "Interest Revenue (Expense), Net",
+        "description": "Amount of interest revenue (income derived from investments in debt securities and on cash and cash equivalents) net of interest expense (cost of borrowed funds accounted for as interest).",
+        "example_ciks": [
+          "0000010456",
+          "0000029905",
+          "0000035527",
+          "0000040987",
+          "0000051143"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 23,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RelatedPartyTransactionRevenuesFromTransactionsWithRelatedParty",
+        "label": "Related Party Transaction, Revenues from Transactions with Related Party (Deprecated 2012-01-31)",
+        "description": "Revenues, net of returns and allowances, realized from sales and other transactions (excluding transactions that are eliminated in consolidated or combined financial statements) with related party during the period.",
+        "example_ciks": [
+          "0000007084",
+          "0000035527",
+          "0000040704",
+          "0000105770",
+          "0000319201"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 23,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenuesFromExternalCustomers",
+        "label": "Revenue from External Customers (Deprecated 2013-01-31)",
+        "description": "Amount of revenue from external customers for the reportable segment. Such disclosure is presented if the amount is: (a) included in the measure of segment profit or loss reviewed by the chief operating decision maker or (b) otherwise regularly provided to the chief operating decision maker, even if not included in that measure of segment profit or loss.",
+        "example_ciks": [
+          "0000007084",
+          "0000026172",
+          "0000027904",
+          "0000040545",
+          "0000046080"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 23,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SegmentReportingInformationIntersegmentRevenue",
+        "label": "Segment Reporting Information, Intersegment Revenue (Deprecated 2011-01-31)",
+        "description": "Amount of revenue from transactions with other operating segments of the same entity. Such disclosure is presented if the amount is: (a) included in the measure of segment profit or loss reviewed by the chief operating decision maker or (b) otherwise regularly provided to the chief operating decision maker, even if not included in that measure of segment profit or loss.",
+        "example_ciks": [
+          "0000004281",
+          "0000004904",
+          "0000007084",
+          "0000012927",
+          "0000032604"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 22,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:EquityMethodInvestmentSummarizedFinancialInformationNetSalesOrGrossRevenue",
+        "label": "Equity Method Investment, Summarized Financial Information, Net Sales or Gross Revenue (Deprecated 2011-01-31)",
+        "description": "This item represents the disclosure of summarized financial information for unconsolidated subsidiaries and 50 percent-or-less owned entities accounted for using the equity method of accounting. If investments in common stock of corporate joint ventures or other investments accounted for under the equity method are, in the aggregate, material in relation to the financial position or results of operations of an investor, it may be necessary to present summarized information as to assets of the investee, or group of investments for which combined disclosure is appropriate, either by individual financial statement caption or in groups, as appropriate. Such summarized financial information may, at a minimum, include net sales or gross revenues.",
+        "example_ciks": [
+          "0000002969",
+          "0000007084",
+          "0000018230",
+          "0000026172",
+          "0000033213"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 19,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:LicensesRevenue",
+        "label": "Licenses Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue earned during the period relating to consideration received from another party for the right to use, but not own, certain of the entity's intangible assets. Licensing arrangements include, but are not limited to, rights to use a patent, copyright, technology, manufacturing process, software or trademark. Licensing fees are generally, but not always, fixed as to amount and not dependent upon the revenue generated by the licensing party. An entity may receive licensing fees for licenses that also generate royalty payments to the entity.",
+        "example_ciks": [
+          "0000006281",
+          "0000018230",
+          "0000769397",
+          "0000779152",
+          "0000804328"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 16,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:EntityWideDisclosureOnGeographicAreasRevenueFromExternalCustomersAttributedToIndividualForeignCountriesAmount",
+        "label": "Entity-Wide Disclosure on Geographic Areas, Revenue from External Customers Attributed to Individual Foreign Countries, Amount (Deprecated 2011-01-31)",
+        "description": "Amount of revenue from external customers attributed to an individual foreign country from which revenue is material. An entity also may provide subtotals of geographic information about groups of countries.",
+        "example_ciks": [
+          "0000002969",
+          "0000040533",
+          "0000096021",
+          "0000097745",
+          "0000200406"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 15,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RealEstateRevenueNet",
+        "label": "Real Estate Revenue, Net (Deprecated 2018-01-31)",
+        "description": "The aggregate revenue from real estate operations during the reporting period.",
+        "example_ciks": [
+          "0000074208",
+          "0000726728",
+          "0000740260",
+          "0000766704",
+          "0000822416"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 15,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SalesTypeLeaseRevenue",
+        "label": "Sales-type Lease, Revenue",
+        "description": "Amount of sales-type lease revenue.",
+        "example_ciks": [
+          "0000010456",
+          "0000018230",
+          "0000051143",
+          "0000093556",
+          "0000097210"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 15,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RelatedPartyTransactionOtherRevenuesFromTransactionsWithRelatedParty",
+        "label": "Related Party Transaction, Other Revenues from Transactions with Related Party",
+        "description": "Reflects the sum of all other revenue and income realized from sales and other transactions (excluding transactions that are eliminated in consolidated or combined financial statements) with related party during the period.",
+        "example_ciks": [
+          "0000002969",
+          "0000051434",
+          "0000064803",
+          "0000074208",
+          "0000093410"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 14,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SegmentReportingSegmentRevenue",
+        "label": "Segment Reporting, Segment Revenue (Deprecated 2011-01-31)",
+        "description": "Total revenues for reportable segments.",
+        "example_ciks": [
+          "0000002969",
+          "0000040545",
+          "0000070858",
+          "0000721371",
+          "0000732712"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 14,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:EntityWideRevenueMajorCustomerAmount",
+        "label": "Entity-Wide Revenue, Major Customer, Amount (Deprecated 2013-01-31)",
+        "description": "Amount of revenue generated from a single external customer that accounts for 10 percent or more of an entity's revenues.",
+        "example_ciks": [
+          "0000010795",
+          "0000047111",
+          "0000051253",
+          "0000062996",
+          "0000895126"
+        ],
+        "currencies": [
+          "EUR",
+          "USD"
+        ],
+        "company_count": 13,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ManagementFeesRevenue",
+        "label": "Management Fees Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue, comprised of base and incentive revenue derived from the management of joint ventures, managing third-party properties, or another entity's operations.",
+        "example_ciks": [
+          "0000074208",
+          "0000740260",
+          "0000765880",
+          "0000879101",
+          "0000906107"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 13,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RoyaltyRevenue",
+        "label": "Royalty Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue earned during the period from the leasing or otherwise lending to a third party the entity's rights or title to certain property. Royalty revenue is derived from a percentage or stated amount of sales proceeds or revenue generated by the third party using the entity's property. Examples of property from which royalties may be derived include patents and oil and mineral rights.",
+        "example_ciks": [
+          "0000002969",
+          "0000026172",
+          "0000063908",
+          "0000078003",
+          "0000318154"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 13,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:FinancialServicesRevenue",
+        "label": "Financial Services Revenue (Deprecated 2018-01-31)",
+        "description": "The aggregate financial services revenue and operating interest income earned during the reporting period.",
+        "example_ciks": [
+          "0000018230",
+          "0000037996",
+          "0000040545",
+          "0000051143",
+          "0000091440"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 12,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OtherRealEstateRevenue",
+        "label": "Other Real Estate Revenue (Deprecated 2018-01-31)",
+        "description": "Other real estate revenue not otherwise specified in the taxonomy.",
+        "example_ciks": [
+          "0000034903",
+          "0000074208",
+          "0000726728",
+          "0000740260",
+          "0000766704"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 12,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:TechnologyServicesRevenue",
+        "label": "Technology Services Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from providing technology services. The services may include training, installation, engineering or consulting. Consulting services often include implementation support, software design or development, or the customization or modification of the licensed software.",
+        "example_ciks": [
+          "0000008670",
+          "0000749251",
+          "0000813672",
+          "0000814547",
+          "0000857005"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 12,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:NewAccountingPronouncementOrChangeInAccountingPrincipleEffectOfChangeOnNetRevenue",
+        "label": "New Accounting Pronouncement or Change in Accounting Principle, Effect of Change on Net Revenue (Deprecated 2016-01-31)",
+        "description": "Amount of the effect of a change in accounting principle on net revenue.",
+        "example_ciks": [
+          "0000001800",
+          "0000019617",
+          "0000031791",
+          "0000092230",
+          "0000092380"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 11,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SupplementaryInsuranceInformationPremiumRevenue",
+        "label": "SEC Schedule, 12-16, Insurance Companies, Supplementary Insurance Information, Premium Revenue",
+        "description": "Amount of premium revenue earned, disclosed in supplementary insurance information.",
+        "example_ciks": [
+          "0000004977",
+          "0000005272",
+          "0000011544",
+          "0000020286",
+          "0000080661"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 11,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:BrokerageCommissionsRevenue",
+        "label": "Brokerage Commissions Revenue",
+        "description": "Amount of commission revenue from buying and selling securities on behalf of customers.",
+        "example_ciks": [
+          "0000019617",
+          "0000036270",
+          "0000049196",
+          "0000070858",
+          "0000354190"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 10,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ElectricUtilityRevenue",
+        "label": "Electric Revenue (Deprecated 2018-01-31)",
+        "description": "The aggregate revenue, whether regulated or unregulated, derived from the generation, transmission and distribution of electricity.",
+        "example_ciks": [
+          "0000004904",
+          "0000065984",
+          "0000092122",
+          "0000874761",
+          "0001002910"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 10,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:GasDomesticRegulatedRevenue",
+        "label": "Gas Domestic Regulated Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue derived from the regulated (by a federal, state, or local government or agency) generation, transmission and distribution of [natural] gas.",
+        "example_ciks": [
+          "0000065984",
+          "0000072903",
+          "0000352541",
+          "0000922224",
+          "0001002910"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 10,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:LicenseAndServicesRevenue",
+        "label": "License and Services Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from multiple-deliverable arrangements that include licensing fees and services revenue. Licensing revenue is consideration received from another party for the right to use, but not own, certain of the entity's intangible assets. Licensing arrangements include, but are not limited to, rights to use a patent, copyright, technology, manufacturing process, software or trademark. Licensing fees are generally, but not always, fixed as to amount and not dependent upon the revenue generated by the licensing party. An entity may receive licensing fees for licenses that also generate royalty payments to the entity. Services revenue may be derived by providing other, nonspecified, services during the reporting period.",
+        "example_ciks": [
+          "0000084839",
+          "0000769397",
+          "0000779152",
+          "0000829224",
+          "0000879169"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 10,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OperatingLeasesIncomeStatementMinimumLeaseRevenue",
+        "label": "Operating Leases, Income Statement, Minimum Lease Revenue",
+        "description": "The total amount of lease revenue recognized for the period for which the lessee was obligated under leasing arrangements regardless of any other events or conditions. This amount excludes contingent revenue and sublease revenue.",
+        "example_ciks": [
+          "0000074208",
+          "0000788784",
+          "0000895126",
+          "0000906345",
+          "0000920522"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 10,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RegulatedAndUnregulatedOperatingRevenue",
+        "label": "Regulated and Unregulated Operating Revenue",
+        "description": "The total amount of operating revenues recognized during the period.",
+        "example_ciks": [
+          "0000072903",
+          "0000352541",
+          "0000715957",
+          "0000731802",
+          "0000753308"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 10,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ReimbursementRevenue",
+        "label": "Reimbursement Revenue (Deprecated 2018-01-31)",
+        "description": "Repayment received or receivable for expenses incurred on behalf of a client or customer, other than those reimbursements received by landlords from tenants.",
+        "example_ciks": [
+          "0000002969",
+          "0000040533",
+          "0000789570",
+          "0000920148",
+          "0000927653"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 10,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenuesNetOfInterestExpense",
+        "label": "Revenues, Net of Interest Expense",
+        "description": "Amount of revenue recognized from goods sold, services rendered, insurance premiums, or other activities that constitute an earning process. Includes, but is not limited to, investment and interest income after deduction of interest expense when recognized as a component of revenue, and sales and trading gain (loss).",
+        "example_ciks": [
+          "0000004962",
+          "0000019617",
+          "0000072971",
+          "0000073124",
+          "0000720005"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 10,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SubscriptionRevenue",
+        "label": "Subscription and Circulation Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from circulation or sale of subscriptions (for example, but not limited to, subscriptions to a magazine or newspaper).",
+        "example_ciks": [
+          "0000749251",
+          "0000769397",
+          "0000796343",
+          "0000857005",
+          "0000864749"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 9,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:BusinessAcquisitionRevenueReportedByAcquiredEntityForLastAnnualPeriod",
+        "label": "Business Acquisition, Revenue Reported by Acquired Entity for Last Annual Period",
+        "description": "Total revenue reported by the acquired entity for its previous full fiscal year before the business acquisition.",
+        "example_ciks": [
+          "0000040987",
+          "0000047111",
+          "0000063754",
+          "0000076334",
+          "0000202058"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 8,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ElectricDomesticRegulatedRevenue",
+        "label": "Electric Domestic Regulated Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue derived from the regulated (by a federal, state, or local government or agency) generation, transmission and distribution of electricity.",
+        "example_ciks": [
+          "0000072903",
+          "0000352541",
+          "0000715957",
+          "0000764622",
+          "0000827052"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 8,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:FranchiseRevenue",
+        "label": "Franchise Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue earned during the period from consideration (often a percentage of the franchisee's sales) received for the right to operate a business using the entity's name, merchandise, services, methodologies, promotional support, marketing, and supplies.",
+        "example_ciks": [
+          "0000063908",
+          "0000084839",
+          "0000091440",
+          "0001041061",
+          "0001048286"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 8,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:MaintenanceRevenue",
+        "label": "Maintenance Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue derived from maintenance services provided under contracts or arrangements with clients. For example, it may include the maintenance of software, plant and equipment, and facilities.",
+        "example_ciks": [
+          "0000769397",
+          "0000813672",
+          "0000857005",
+          "0000860731",
+          "0000883241"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 8,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SegmentReportingReconcilingItemsRevenue",
+        "label": "Segment Reporting, Reconciling Items, Revenue (Deprecated 2011-01-31)",
+        "description": "Total of reconciling items between total reportable segments' revenues and consolidated entity revenues.",
+        "example_ciks": [
+          "0000001800",
+          "0000310158",
+          "0000721371",
+          "0000783325",
+          "0000804328"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 8,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:InterestRevenueExpense",
+        "label": "Segment Reporting Information, Interest Income or Expense, Net (Deprecated 2012-01-31)",
+        "description": "Amount of interest revenue net of interest expense for the reportable segment. Reporting interest revenue net of interest expense is permitted only when a majority of the segment's revenues are from interest and the chief operating decision maker relies primarily on net interest revenue to assess the performance of the segment and make decisions about resources to be allocated to the segment.",
+        "example_ciks": [
+          "0000019617",
+          "0000035527",
+          "0000036270",
+          "0000040987",
+          "0000070858"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 7,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OperatingLeasesIncomeStatementContingentRevenue",
+        "label": "Operating Leases, Income Statement, Contingent Revenue",
+        "description": "Amount of contingent rental revenue recognized for the period under lease, based on the occurrences of an event or condition.",
+        "example_ciks": [
+          "0000726728",
+          "0000788784",
+          "0000936340",
+          "0001013871",
+          "0001063761"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 7,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RegulatedOperatingRevenue",
+        "label": "Regulated Operating Revenue",
+        "description": "The total amount of regulated operating revenues recognized during the period.",
+        "example_ciks": [
+          "0000033213",
+          "0000731802",
+          "0000936340",
+          "0001032208",
+          "0001109357"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 7,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueNotFromContractWithCustomerOther",
+        "label": "Revenue Not from Contract with Customer, Other",
+        "description": "Amount of revenue that is not accounted for under Topic 606, classified as other.",
+        "example_ciks": [
+          "0000072741",
+          "0000091576",
+          "0000107263",
+          "0001002910",
+          "0001013871"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 7,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueRecognitionGiftCardsBreakage",
+        "label": "Revenue Recognition, Gift Cards, Breakage (Deprecated 2017-01-31)",
+        "description": "The amount of breakage recognized related to unredeemed gift cards. Breakage occurs when a customer pays in advance of vendor performance and does not demand full performance for various reasons.",
+        "example_ciks": [
+          "0000029534",
+          "0000109198",
+          "0000354950",
+          "0000764478",
+          "0000829224"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 7,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueRecognitionSalesReturnsReserveForSalesReturns",
+        "label": "Revenue Recognition, Sales Returns, Reserve for Sales Returns",
+        "description": "Amount of estimated sales returns.",
+        "example_ciks": [
+          "0000105770",
+          "0000721371",
+          "0000864749",
+          "0000916365",
+          "0001018724"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 7,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SalesRevenueServicesGross",
+        "label": "Sales Revenue, Services, Other (Deprecated 2018-01-31)",
+        "description": "Amount before allowances and discounts of service revenue classified as other.",
+        "example_ciks": [
+          "0000014272",
+          "0000815097",
+          "0000860730",
+          "0000860731",
+          "0001067701"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 7,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:UnregulatedOperatingRevenue",
+        "label": "Unregulated Operating Revenue",
+        "description": "The amount of unregulated operating revenues recognized during the period.",
+        "example_ciks": [
+          "0000072903",
+          "0000352541",
+          "0000922224",
+          "0000936340",
+          "0001032208"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 7,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:CashFlowHedgeGainLossReclassifiedToRevenueNet",
+        "label": "Cash Flow Hedge Gain (Loss) Reclassified to Revenue, Net (Deprecated 2013-01-31)",
+        "description": "The amount of net gains or losses on a cash flow hedge reclassified to revenues from accumulated other comprehensive income.",
+        "example_ciks": [
+          "0000004281",
+          "0000072971",
+          "0000711404",
+          "0000788784",
+          "0000831001"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 6,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ContractsRevenue",
+        "label": "Contracts Revenue (Deprecated 2018-01-31)",
+        "description": "Amount of revenue earned from products sold or services provided under the terms of a contract, including, but not limited to, government contracts and construction contracts, classified as other.",
+        "example_ciks": [
+          "0000749251",
+          "0000820318",
+          "0000860731",
+          "0000872589",
+          "0000879169"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 6,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:FoodAndBeverageRevenue",
+        "label": "Food and Beverage Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from sale of food (prepared and cooked-to-order foodstuffs, as well as snack items) and beverages (bottled or on-tap alcoholic beverages, as well as nonalcoholic beverages like carbonated drinks, juices, energy/sports drinks, water, coffee, and tea).",
+        "example_ciks": [
+          "0000789570",
+          "0000829224",
+          "0001058090",
+          "0001070750",
+          "0001174922"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 6,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:GasGatheringTransportationMarketingAndProcessingRevenue",
+        "label": "Gas Gathering, Transportation, Marketing and Processing Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue related to midstream and downstream gas activities. May include the following: gathering from wells, processing to remove impurities, storage, transmission, and the sale of natural gas and related products.",
+        "example_ciks": [
+          "0000033213",
+          "0000715957",
+          "0000821189",
+          "0000895126",
+          "0001090012"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 6,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:InvestmentBankingRevenue",
+        "label": "Investment Banking Revenue",
+        "description": "Includes (1) underwriting revenue (the spread between the resale price received and the cost of the securities and related expenses) generated through the purchasing, distributing and reselling of new issues of securities (alternatively, could be a secondary offering of a large block of previously issued securities); and (2) fees earned for mergers, acquisitions, divestitures, restructurings, and other types of financial advisory services.",
+        "example_ciks": [
+          "0000019617",
+          "0000070858",
+          "0000713676",
+          "0000720005",
+          "0000886982"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 6,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OilAndGasRevenue",
+        "label": "Oil and Gas Revenue (Deprecated 2018-01-31)",
+        "description": "Aggregate revenue during the period related to oil and gas business activities.",
+        "example_ciks": [
+          "0000033213",
+          "0000093410",
+          "0000895126",
+          "0001090012",
+          "0001404912"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 6,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:PassengerRevenue",
+        "label": "Passenger Revenue (Deprecated 2018-01-31)",
+        "description": "A transportation (plane, train, ship) carrier's fare revenue recognized in the period from carrying passengers between destinations.",
+        "example_ciks": [
+          "0000027904",
+          "0000092380",
+          "0000100517",
+          "0000815097",
+          "0000884887"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 6,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RegulatedOperatingRevenueGas",
+        "label": "Regulated Operating Revenue, Gas",
+        "description": "The amount of regulated gas operating revenues recognized during the period.",
+        "example_ciks": [
+          "0000072903",
+          "0000352541",
+          "0000715957",
+          "0001032208",
+          "0001047862"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 6,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ResultsOfOperationsRevenueFromOilAndGasProducingActivities",
+        "label": "Results of Operations, Revenue from Oil and Gas Producing Activities",
+        "description": "Total revenues from oil and gas producing activities.",
+        "example_ciks": [
+          "0000821189",
+          "0000831259",
+          "0000895126",
+          "0001090012",
+          "0001539838"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 6,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:CapitalLeasesIncomeStatementDirectFinancingLeaseRevenue",
+        "label": "Capital Leases, Income Statement, Direct Financing Lease Revenue",
+        "description": "Revenue realized in the period on direct financing leases.",
+        "example_ciks": [
+          "0000764180",
+          "0000765880",
+          "0001099219",
+          "0001109357",
+          "0001705696"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 5,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ClearingFeesRevenue",
+        "label": "Clearing Fees Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from clearing fees. Clearing fees are charged by an exchange for each contract and trade cleared. There are also clearing fees associated with deliveries, creation of a futures position resulting from an option exercise or assignment, Exchange for Physicals (EFP), block trades, transfer trades and adjustments.",
+        "example_ciks": [
+          "0000720005",
+          "0001156375",
+          "0001374310",
+          "0001390777",
+          "0001571949"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 5,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:EntityWideInformationRevenueFromExternalCustomerAmount",
+        "label": "Entity-Wide Information, Revenue from External Customers, Amount (Deprecated 2011-01-31)",
+        "description": "The aggregate, enterprise-wide revenues from external customers recognized during the period for each product and service or each group of similar products and services, if not provided as part of reportable operating segment information.",
+        "example_ciks": [
+          "0000096021",
+          "0000106535",
+          "0001043277",
+          "0001136869",
+          "0001156039"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 5,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:InsuranceServicesRevenue",
+        "label": "Insurance Services Revenue",
+        "description": "Revenue from insurance services, including net premiums earned, gain on sale of insurance block, agency management fees and insurance contract fees and commissions.",
+        "example_ciks": [
+          "0000040545",
+          "0000072971",
+          "0000820027",
+          "0001137774",
+          "0001156039"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 5,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "ifrs-full:Revenue",
+        "label": null,
+        "description": null,
+        "example_ciks": [
+          "0000849395",
+          "0001075124",
+          "0001468522",
+          "0001650107"
+        ],
+        "currencies": [
+          "EUR",
+          "USD"
+        ],
+        "company_count": 4,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:AdvertisingRevenue",
+        "label": "Advertising Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from the sale of advertising time (such as television and radio) or space (newspaper or magazine pages). May also include advertising, marketing and promotional services rendered during the reporting period.",
+        "example_ciks": [
+          "0000912595",
+          "0001326801",
+          "0001513845",
+          "0001564708"
+        ],
+        "currencies": [
+          "RUB",
+          "USD"
+        ],
+        "company_count": 4,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:CargoAndFreightRevenue",
+        "label": "Cargo and Freight Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from transporting cargo and freight between locations.",
+        "example_ciks": [
+          "0000027904",
+          "0000092380",
+          "0000100517",
+          "0000100885"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 4,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ElectricalGenerationRevenue",
+        "label": "Electrical Generation Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from generation of electricity, a process of producing electric energy by transforming other forms of energy such as nuclear, fossil fuel, solar, geothermal, hydro, and wind.",
+        "example_ciks": [
+          "0000004904",
+          "0000827052",
+          "0000874761",
+          "0001109357"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 4,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:FairValueAssetsMeasuredOnRecurringBasisGainLossIncludedInTradingRevenue",
+        "label": "Fair Value, Assets Measured on Recurring Basis, Gain (Loss) Included in Trading Revenue (Deprecated 2013-01-31)",
+        "description": "This item represents the amount of the total realized and unrealized gains or losses for the period which are included in the statement of income (or changes in net assets) in trading revenues; the fair value of which assets was or is measured on a recurring basis using significant unobservable inputs (Level 3).",
+        "example_ciks": [
+          "0000720005",
+          "0000788784",
+          "0000886982",
+          "0000899051"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 4,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:LicenseAndMaintenanceRevenue",
+        "label": "License and Maintenance Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from multiple-deliverable arrangements that include licensing fees and maintenance revenue. Licensing revenue is consideration received from another party for the right to use, but not own, certain of the entity's intangible assets. Licensing arrangements include, but are not limited to, rights to use a patent, copyright, technology, manufacturing process, software or trademark. Licensing fees are generally, but not always, fixed as to amount and not dependent upon the revenue generated by the licensing party. An entity may receive licensing fees for licenses that also generate royalty payments to the entity. Maintenance revenue is derived from maintenance services provided under contracts or arrangements with clients. Services may include the maintenance of software, plant and equipment, and facilities.",
+        "example_ciks": [
+          "0000779152",
+          "0000857005",
+          "0000883241",
+          "0001341439"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 4,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OccupancyRevenue",
+        "label": "Occupancy Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue derived from the provision of short term lodging; it does not apply to lease or rental income. Includes hotel rooms, cruise revenue, and other revenue related to lodgings.",
+        "example_ciks": [
+          "0000789570",
+          "0001070750",
+          "0001174922",
+          "0001300514"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 4,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OilAndGasSalesRevenue",
+        "label": "Oil and Gas Sales Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from the sale of oil and gas during the period.",
+        "example_ciks": [
+          "0000033213",
+          "0000895126",
+          "0001090012",
+          "0001389170"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 4,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:PrincipalTransactionsRevenue",
+        "label": "Principal Transactions Revenue, Net",
+        "description": "Amount of realized and unrealized gain (loss) resulting from the difference between acquisition price and selling price or fair value of trading assets and trading liabilities, and from the firm's direct investment activity, conducted separately from customer trading activities, including, but not limited to, investments in private equity, alternative investment products, real estate, and exchanges and memberships.",
+        "example_ciks": [
+          "0000019617",
+          "0000720005",
+          "0000831001",
+          "0001381197"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 4,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:PropertyManagementFeeRevenue",
+        "label": "Property Management Fee Revenue",
+        "description": "The amount of revenue derived from managing real estate properties.",
+        "example_ciks": [
+          "0000910606",
+          "0001035443",
+          "0001289490",
+          "0001687229"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 4,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RegulatedOperatingRevenueElectricNonNuclear",
+        "label": "Regulated Operating Revenue, Electric, Non-Nuclear",
+        "description": "The amount of regulated power revenues recognized during the period.",
+        "example_ciks": [
+          "0000352541",
+          "0001032208",
+          "0001047862",
+          "0001326160"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 4,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SalesRevenueEnergyServices",
+        "label": "Sales Revenue, Energy Services (Deprecated 2018-01-31)",
+        "description": "Revenue derived from energy-related services such as supplying various forms of energy from the operation of on-site facilities or cogeneration plants and procurement services provided to energy purchasers.",
+        "example_ciks": [
+          "0000783325",
+          "0001060391",
+          "0001318605",
+          "0001389170"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 4,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SegmentReportingEntityConsolidatedRevenue",
+        "label": "Segment Reporting, Entity Consolidated Revenue (Deprecated 2011-01-31)",
+        "description": "Consolidated entity revenues.",
+        "example_ciks": [
+          "0000070858",
+          "0000073124",
+          "0000202058",
+          "0000721371"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 4,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:AdministrativeServicesRevenue",
+        "label": "Administrative Services Revenue (Deprecated 2018-01-31)",
+        "description": "Amount of revenue from providing administrative services, including, but not limited to, accounting, tax, legal, regulatory filing, and share registration activities of managed funds and investment accounts of independent third parties and related and affiliated entities.",
+        "example_ciks": [
+          "0000019617",
+          "0001113169",
+          "0001176948"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:AdvertisingRevenueCost",
+        "label": "Advertising Revenue Cost (Deprecated 2018-01-31)",
+        "description": "Costs incurred and are directly related to generating advertising revenues.",
+        "example_ciks": [
+          "0000914208",
+          "0001069183",
+          "0001318605"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:CasinoRevenue",
+        "label": "Casino Revenue (Deprecated 2018-01-31)",
+        "description": "Revenues generated by casino operations. Also includes revenues generated by and derived from a hotel's, including cruise lines, gaming operations; likewise, such revenues may be derived from gaming operations that also are hoteliers.",
+        "example_ciks": [
+          "0000789570",
+          "0001174922",
+          "0001300514"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ClosedBlockOperationsRevenue",
+        "label": "Closed Block Operations, Revenue",
+        "description": "Total revenues from an insurance company's segregated group of participating or dividend-paying policies and contracts along with the assets allocated to them (known as a closed block).",
+        "example_ciks": [
+          "0001099219",
+          "0001126328",
+          "0001137774"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ContractRevenueCost",
+        "label": "Contract Revenue Cost (Deprecated 2018-01-31)",
+        "description": "Costs incurred and are directly related to generating contract revenues.",
+        "example_ciks": [
+          "0000052988",
+          "0000060086",
+          "0000820318"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ElectricalDistributionRevenue",
+        "label": "Electrical Distribution Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue earned during the period from the delivery of electricity to a retail customer's home or business through distribution wires or facilities of regulated public utilities. Also known as power delivery revenue.",
+        "example_ciks": [
+          "0000874761",
+          "0000922224",
+          "0001031296"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:FairValueAssetsMeasuredOnRecurringBasisChangeInUnrealizedGainLossIncludedInTradingRevenue",
+        "label": "Fair Value, Assets Measured on Recurring Basis, Change in Unrealized Gain (Loss) Included in Trading Revenue (Deprecated 2013-01-31)",
+        "description": "This item represents the amount of the total change in unrealized (holding) gains or losses for the period which are included in the statement of income (or changes in net assets) in trading revenues. Such unrealized (holding) gains or losses relate to those assets still held at the reporting date for which fair value is measured on a recurring basis using significant unobservable inputs (Level 3).",
+        "example_ciks": [
+          "0000005272",
+          "0000720005",
+          "0000788784"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ManagementFeesBaseRevenue",
+        "label": "Management Fees, Base Revenue (Deprecated 2018-01-31)",
+        "description": "Base revenue, as contractually stipulated, for operating and managing another entity's business during the reporting period.",
+        "example_ciks": [
+          "0000912595",
+          "0001048286",
+          "0001585689"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:MarketDataRevenue",
+        "label": "Market Data Revenue",
+        "description": "Amount of revenue from market data services, including, but not limited to, information about current quotes and most recent prices for a specific security.",
+        "example_ciks": [
+          "0001156375",
+          "0001374310",
+          "0001571949"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:NaturalGasMidstreamRevenue",
+        "label": "Natural Gas Midstream Revenue (Deprecated 2018-01-31)",
+        "description": "Midstream refers to those gas industry activities that fall between exploration and production (upstream) and refining and marketing (downstream). It may be applied to the gathering, processing, transmission and storage of natural gas; including the treating of natural gas to remove impurities, along with the sale of by-products such as residue gas, natural gas liquids and condensate.",
+        "example_ciks": [
+          "0001111711",
+          "0001389170",
+          "0001539838"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OtherHotelOperatingRevenue",
+        "label": "Other Hotel Operating Revenue (Deprecated 2018-01-31)",
+        "description": "Amount of revenue, generated from managing and operating hotels, classified as other.",
+        "example_ciks": [
+          "0000789570",
+          "0001070750",
+          "0001585689"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueFromLeasedAndOwnedHotels",
+        "label": "Revenue from Hotels (Deprecated 2018-01-31)",
+        "description": "Amount, net of promotional allowances, of revenue from managing and operating hotels, including, but not limited to, revenue from occupancy, casino, food and beverage, and retail. Excludes operating lease income.",
+        "example_ciks": [
+          "0001037540",
+          "0001048286",
+          "0001070750"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueMineralSales",
+        "label": "Revenue Mineral Sales (Deprecated 2018-01-31)",
+        "description": "Aggregate revenue from the sale of minerals and related products, and from rendering services such as exploration, development, mining, processing and providing mining support activities.",
+        "example_ciks": [
+          "0000831259",
+          "0001164727",
+          "0001389170"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueOtherFinancialServices",
+        "label": "Revenue, Other Financial Services (Deprecated 2018-01-31)",
+        "description": "Amount of fee and financial service revenue classified as other.",
+        "example_ciks": [
+          "0000831001",
+          "0000914208",
+          "0001571949"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SalesRevenueFromEnergyCommoditiesAndServices",
+        "label": "Sales Revenue from Energy Commodities and Services (Deprecated 2018-01-31)",
+        "description": "Revenue derived from energy-related services such supplying various forms of energy (such as steam, electricity and chilled water from the operation of on-site facilities or cogeneration plants), procurement services provided to energy purchasers, and the marketing and trading of energy commodities and derivatives.",
+        "example_ciks": [
+          "0000922224",
+          "0001031296",
+          "0001389170"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:UtilityRevenue",
+        "label": "Electric and Gas Revenue (Deprecated 2018-01-31)",
+        "description": "The aggregate amount of revenues for public and other utilities generated by the sale of electricity, water, gas, and other services.",
+        "example_ciks": [
+          "0000065984",
+          "0000922224",
+          "0000936340"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 3,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "ifrs-full:RevenueFromContractsWithCustomers",
+        "label": null,
+        "description": null,
+        "example_ciks": [
+          "0000849395",
+          "0001468522"
+        ],
+        "currencies": [
+          "EUR",
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:AdmissionsRevenue",
+        "label": "Admissions Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from admissions (for example, tickets to parks, rides and attractions, theaters, sporting events, and movies), as well as patient admissions.",
+        "example_ciks": [
+          "0000749251",
+          "0000789570"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:CapitalLeasesIncomeStatementLeaseRevenue",
+        "label": "Capital Leases, Income Statement, Lease Revenue",
+        "description": "Total amount of lease revenue realized in the period on leasing arrangements.",
+        "example_ciks": [
+          "0000047217",
+          "0001645590"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:CapitalLeasesIncomeStatementSalesTypeLeaseRevenue",
+        "label": "Capital Leases, Income Statement, Sales Type Lease Revenue",
+        "description": "Revenue realized in the period on sales type leases.",
+        "example_ciks": [
+          "0000731802",
+          "0001664703"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:CompetitiveEnergyRevenue",
+        "label": "Competitive Energy Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from selling electricity supply in a retail access program.",
+        "example_ciks": [
+          "0000065984",
+          "0001109357"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ElectricWorldwideUnregulatedRevenue",
+        "label": "Electric Worldwide Unregulated Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue derived from the unregulated generation, transmission and distribution of electricity.",
+        "example_ciks": [
+          "0000715957",
+          "0001031296"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ElectricalTransmissionAndDistributionRevenue",
+        "label": "Electrical Transmission and Distribution Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from (1) electrical transmission, which is the bulk transport of high voltage power, typically over longer distances, between generating plants and distribution systems, and (2) electrical distribution, which is the delivery of electricity to a retail customer's home or business through distribution wires or facilities of regulated public utilities.",
+        "example_ciks": [
+          "0000004904",
+          "0000922224"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:HealthCareOrganizationPatientServiceRevenue",
+        "label": "Health Care Organization, Patient Service Revenue (Deprecated 2018-01-31)",
+        "description": "Amount of revenue recognized for providing services to patients, net of provisions for contractual allowances and discounts.",
+        "example_ciks": [
+          "0000860730",
+          "0000927066"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:HealthCareOrganizationPatientServiceRevenueLessProvisionForBadDebts",
+        "label": "Health Care Organization, Patient Service Revenue Less Provision for Bad Debts",
+        "description": "Amount of patient service revenue, net of contractual allowances and discounts, less the related provision for bad debts.",
+        "example_ciks": [
+          "0000860730",
+          "0000927066"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:HealthCareOrganizationPatientServiceRevenueProvisionforBadDebts",
+        "label": "Health Care Organization, Patient Service Revenue Provision for Bad Debts",
+        "description": "Amount of the provision for bad debts related to patient service revenue.",
+        "example_ciks": [
+          "0000860730",
+          "0000927066"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:HealthCareOrganizationResidentServiceRevenue",
+        "label": "Health Care Organization, Resident Service Revenue (Deprecated 2018-01-31)",
+        "description": "Amount of revenues recognized from services provided to residents in facilities owned or operated by the health care organization (not including patient service revenue), which may be based on contractual rates set forth in agreements with third-party payers.",
+        "example_ciks": [
+          "0000765880",
+          "0000766704"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:HealthCareOrganizationRevenue",
+        "label": "Health Care Organization, Revenue (Deprecated 2018-01-31)",
+        "description": "Amount of revenues recognized by the entity from providing services to in-patients, outpatients, residents in facilities owned or operated by the entity, from insurance premiums, or from goods provided or services performed.",
+        "example_ciks": [
+          "0000352915",
+          "0000927066"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:HomeBuildingRevenue",
+        "label": "Home Building Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue related to the sale of homes and home building activities including design, development, general contracting, and renovation services for residential buildings, including single-family houses, multifamily housing, townhouses, apartments, and modular housing.",
+        "example_ciks": [
+          "0000822416",
+          "0000882184"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:IncreaseDecreaseInRegulatoryClauseRevenue",
+        "label": "Increase (Decrease) in Regulatory Clause Revenue",
+        "description": "The increase (decrease) during the reporting period in unrecovered fuel costs for a regulated utility company.",
+        "example_ciks": [
+          "0000764622",
+          "0000936340"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ManagementFeesIncentiveRevenue",
+        "label": "Management Fees, Incentive Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue for operating and managing another entity's business during the reporting period which is based on meeting certain operating or revenue metrics (for example: occupancy or vacancy rates, profitability or expense targets), or otherwise meant to incentivize the operator other than by guaranteed or minimum compensation.",
+        "example_ciks": [
+          "0001048286",
+          "0001585689"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:NaturalGasProductionRevenue",
+        "label": "Natural Gas Production Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from natural gas production during the reporting period. Natural gas consists largely of the hydrocarbon methane, and is found in underground formations either by itself or with crude oil.",
+        "example_ciks": [
+          "0000821189",
+          "0001539838"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:PassengerRevenueMainline",
+        "label": "Passenger Revenue, Mainline (Deprecated 2018-01-31)",
+        "description": "Amount of a transportation carrier's mainline fare revenue recognized in the period from carrying passengers between destinations.",
+        "example_ciks": [
+          "0000027904",
+          "0000100517"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:PassengerRevenueRegional",
+        "label": "Passenger Revenue, Regional (Deprecated 2018-01-31)",
+        "description": "Amount of a transportation carrier's regional affiliates' fare revenue recognized in the period from carrying passengers between destinations.",
+        "example_ciks": [
+          "0000027904",
+          "0000100517"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RefiningAndMarketingRevenue",
+        "label": "Refining and Marketing Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue related to the downstream oil and gas activities, including the refining of crude oil, as well as the marketing and distribution of crude oil, refined petroleum products, and natural gas.",
+        "example_ciks": [
+          "0001035002",
+          "0001510295"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RegulatedOperatingRevenueOther",
+        "label": "Regulated Operating Revenue, Other",
+        "description": "The amount of regulated other operating revenues recognized during the period.",
+        "example_ciks": [
+          "0000352541",
+          "0001111711"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ResultsOfOperationsSalesRevenueToUnaffiliatedEnterprises",
+        "label": "Results of Operations, Sales Revenue to Unaffiliated Enterprises",
+        "description": "Sales revenue to unaffiliated enterprises from oil and gas producing activities.",
+        "example_ciks": [
+          "0000033213",
+          "0000821189"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RetailRevenue",
+        "label": "Retail Revenue (Deprecated 2018-01-31)",
+        "description": "This element represents revenues generated by or derived from a hotel's, or cruise line's, owned retail store operations.",
+        "example_ciks": [
+          "0000726958",
+          "0000789570"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueFromAdministrativeServices",
+        "label": "Revenue from Administrative Services (Deprecated 2013-01-31)",
+        "description": "Aggregate revenue from both affiliated and unaffiliated entities earned during the period from providing administrative services to investment managers or funds seeking to outsource all or part of their mutual fund service functions. Examples of such administrative or support services include the following: legal advice, centralized cash management, filing of reports with the SEC and the IRS, registering of fund shares, corresponding with shareholders, and determination of compliance with various restrictions. An affiliate is a party that, directly or indirectly through one or more intermediaries, controls, is controlled by, or is under common control with the entity.",
+        "example_ciks": [
+          "0000019617",
+          "0001113169"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueFromCollaborativeArrangementExcludingRevenueFromContractWithCustomer",
+        "label": "Revenue from Collaborative Arrangement, Excluding Revenue from Contract with Customer",
+        "description": "Amount of revenue from collaborative arrangement. Excludes revenue from contract with customer under Topic 606.",
+        "example_ciks": [
+          "0000078003",
+          "0001613103"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueFromGrants",
+        "label": "Revenue from Grants (Deprecated 2018-01-31)",
+        "description": "Revenue earned during the period from non-repayable sum of money awarded to an entity to carry out a specific purpose as provided in grant agreements.",
+        "example_ciks": [
+          "0000783325",
+          "0001093557"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueOilAndGasServices",
+        "label": "Revenue, Oil and Gas Services (Deprecated 2018-01-31)",
+        "description": "Revenue from oil and gas-related services including well services (such as drilling, rigs and analytic evaluations), transportation, and other supporting contractor services, during the reporting period.",
+        "example_ciks": [
+          "0000060086",
+          "0000895126"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueRecognitionMilestoneMethodRevenueRecognized",
+        "label": "Revenue Recognition, Milestone Method, Revenue Recognized",
+        "description": "The amount of consideration recognized during the period for the milestone or milestones.",
+        "example_ciks": [
+          "0000764478",
+          "0001099800"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SalesRevenueGoodsGross",
+        "label": "Sales Revenue, Goods, Gross (Deprecated 2018-01-31)",
+        "description": "Aggregate revenue during the period from sale of goods in the normal course of business, before deducting returns, allowances and discounts.",
+        "example_ciks": [
+          "0000789570",
+          "0001067701"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ShippingAndHandlingRevenue",
+        "label": "Shipping and Handling Revenue (Deprecated 2018-01-31)",
+        "description": "Fees charged to customers for the delivery, generally by postal or freight service providers, of product or goods purchased.",
+        "example_ciks": [
+          "0000916076",
+          "0001396009"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:TimeShareRevenue",
+        "label": "Time Share Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue associated with the selling of time shares, a form of property ownership under which a property is held by a number of people, each with a right of possession for a specified time interval. Time sharing is most commonly applied to resort and vacation properties; also known as vacation interest.",
+        "example_ciks": [
+          "0001048286",
+          "0001585689"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 2,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "ifrs-full:InterestRevenueExpense",
+        "label": null,
+        "description": null,
+        "example_ciks": [
+          "0001075124"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "ifrs-full:RevenueAndOperatingIncome",
+        "label": null,
+        "description": null,
+        "example_ciks": [
+          "0001468522"
+        ],
+        "currencies": [
+          "EUR"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "ifrs-full:RevenueFromConstructionContracts",
+        "label": null,
+        "description": null,
+        "example_ciks": [
+          "0000849395"
+        ],
+        "currencies": [
+          "EUR"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "ifrs-full:RevenueFromInterest",
+        "label": null,
+        "description": null,
+        "example_ciks": [
+          "0001650107"
+        ],
+        "currencies": [
+          "EUR"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "ifrs-full:RevenueFromRoyalties",
+        "label": null,
+        "description": null,
+        "example_ciks": [
+          "0001650107"
+        ],
+        "currencies": [
+          "EUR"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:AdvertisingBarterTransactionsAdvertisingBarterRevenue",
+        "label": "Advertising Barter Transactions, Advertising Barter Revenue",
+        "description": "Total revenue recognized from advertising barter transactions for each income statement presented.",
+        "example_ciks": [
+          "0001564708"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ClosedBlockOperationsOtherRevenue",
+        "label": "Closed Block Operations, Other Revenue",
+        "description": "Amount of revenue classified as other allocated to the closed block.",
+        "example_ciks": [
+          "0001137774"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ConstructionRevenue",
+        "label": "Construction Revenue (Deprecated 2018-01-31)",
+        "description": "The aggregate revenue from building and real estate development, which may include improvements (such as drainage, utilities, grading and subdividing) to a parcel of land, and general contracting services during the reporting period.",
+        "example_ciks": [
+          "0000906345"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:DirectFinancingLeaseRevenue",
+        "label": "Direct Financing Lease, Revenue",
+        "description": "Amount of direct financing lease revenue.",
+        "example_ciks": [
+          "0000765880"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ElectricalTransmissionRevenue",
+        "label": "Electrical Transmission Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from the bulk transport of high voltage power, typically over longer distances, between generating plants and distribution systems.",
+        "example_ciks": [
+          "0001031296"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ExplorationAndProductionRevenue",
+        "label": "Exploration and Production Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue related to the upstream oil and gas activities, such as exploration, development, and production of crude petroleum.",
+        "example_ciks": [
+          "0001090012"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:FranchisorRevenue",
+        "label": "Franchisor Revenue (Deprecated 2018-01-31)",
+        "description": "Amount of revenue earned from franchisor owned outlets and franchised outlets.",
+        "example_ciks": [
+          "0001397187"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:GeneralContractorRevenue",
+        "label": "General Contractor Revenue (Deprecated 2018-01-31)",
+        "description": "The aggregate revenue from general contracting services, which may include directly performed or subcontracted plumbing, electrical work, drywall and plaster installation, steel erection, painting, glass work, utility line construction, and other specialty trade services.",
+        "example_ciks": [
+          "0001297996"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:GoldProductsAndServicesRevenue",
+        "label": "Gold Products and Services Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue derived from sale of gold and related products. Also includes rendering of services and selling of products for exploration, development, mining, and processing, as well as supporting activities.",
+        "example_ciks": [
+          "0001164727"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:HealthCareOrganizationCapitationRevenue",
+        "label": "Health Care Organization, Capitation Revenue (Deprecated 2018-01-31)",
+        "description": "Amount of revenue recognized based on fees charged on a per capita basis.",
+        "example_ciks": [
+          "0000927066"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:HealthCareOrganizationOtherRevenue",
+        "label": "Health Care Organization, Other Revenue (Deprecated 2018-01-31)",
+        "description": "Amount of health care revenue classified as other.",
+        "example_ciks": [
+          "0000927066"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OilAndCondensateRevenue",
+        "label": "Oil and Condensate Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from sale of residue oil and condensate, which normally exists in the reservoir as gas but condenses out as a liquid during production.",
+        "example_ciks": [
+          "0000821189"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OtherAlternativeEnergySalesRevenue",
+        "label": "Other Alternative Energy Sales Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue earned during the period from alternative energy sources (for example, ethanol, biomass, solar, geothermal, and wind power).",
+        "example_ciks": [
+          "0001109357"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OtherPremiumRevenueNet",
+        "label": "Other Premium Revenue, Net (Deprecated 2013-01-31)",
+        "description": "Premiums recognized as revenue in the period earned on all types of insurance and reinsurance contracts not otherwise specified in the taxonomy after subtracting any amounts ceded to another insurer.",
+        "example_ciks": [
+          "0000320335"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:OtherRevenueExpenseFromRealEstateOperations",
+        "label": "Other Revenue (Expense) from Real Estate Operations",
+        "description": "Amount of other revenue (expense) derived from real estate investments partnerships.",
+        "example_ciks": [
+          "0000034903"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ParkingRevenue",
+        "label": "Parking Revenue (Deprecated 2018-01-31)",
+        "description": "Revenue from fees, whether long-term or daily, charged for parking facilities.",
+        "example_ciks": [
+          "0001037540"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RegulatedOperatingRevenueFossilFuel",
+        "label": "Regulated Operating Revenue, Fossil Fuel",
+        "description": "The amount of regulated fossil fuel operating revenues recognized during the period.",
+        "example_ciks": [
+          "0001664703"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RegulatedOperatingRevenueSteam",
+        "label": "Regulated Operating Revenue, Steam",
+        "description": "The amount of regulated steam operating revenues recognized during the period.",
+        "example_ciks": [
+          "0001047862"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:ResultsOfOperationsRevenueOther",
+        "label": "Results of Operations, Revenue, Other",
+        "description": "Other revenues from oil and gas producing activities.",
+        "example_ciks": [
+          "0000821189"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueFromEnrollmentAndRegistrationFeesExcludingHospitalityEnterprises",
+        "label": "Revenue from Enrollment and Registration Fees, Excluding Hospitality Enterprises (Deprecated 2018-01-31)",
+        "description": "Revenue earned during the period from enrollment, registration and customer start up fees. Commonly used in health and fitness clubs and other membership clubs, but excluding hotel, cruise lines, casinos, and other hospitality concerns which are included in Facility Membership and Operations Revenue.",
+        "example_ciks": [
+          "0000909832"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueFromOwnedHotels",
+        "label": "Revenue from Owned Hotels (Deprecated 2018-01-31)",
+        "description": "The aggregate revenue generated from managing and operating owned hotels. To the extent that the operations of the hotel or similar operation are presented in detail, this element would not be used; the detailed elements (occupancy, food and beverage, retail) for the various sources of hotel or other lodging revenues would be more appropriate. This element, in those circumstances, would be more appropriate for revenues presented as a single line item in a larger more diverse entity's financial statements.",
+        "example_ciks": [
+          "0001585689"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueFromPurchasedOilAndGas",
+        "label": "Revenue from Purchased Oil and Gas (Deprecated 2018-01-31)",
+        "description": "Revenue from sale of oil and gas purchased from other sources.",
+        "example_ciks": [
+          "0001109357"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RevenueSteamProductsAndServices",
+        "label": "Revenue Steam Products and Services (Deprecated 2018-01-31)",
+        "description": "Revenue generated from providing steam products and services to various industries. Steam is used in oil refineries, pulp and paper mills, chemical production (such as ethylene and ammonia), food and grain processing, and textiles. Steam is also used in the heating and cooling of urban commercial and residential buildings.",
+        "example_ciks": [
+          "0001047862"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:RoyaltyRevenueFromCoal",
+        "label": "Royalty Revenue from Coal (Deprecated 2018-01-31)",
+        "description": "Revenue earned during the period by the entity for rights granted to another party under coal mineral leases.",
+        "example_ciks": [
+          "0000702165"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 1,
+        "status": "observed_candidate",
+        "statement_verified": false
+      }
+    ],
+    "annual_operating_income": [
+      {
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "label": "Operating Income (Loss)",
+        "description": "The net result for the period of deducting operating expenses from operating revenues.",
+        "example_ciks": [
+          "0000001800",
+          "0000002488",
+          "0000002969",
+          "0000004127",
+          "0000004281"
+        ],
+        "currencies": [
+          "CNY",
+          "EUR",
+          "RUB",
+          "USD"
+        ],
+        "company_count": 426,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:DisposalGroupIncludingDiscontinuedOperationOperatingIncomeLoss",
+        "label": "Disposal Group, Including Discontinued Operation, Operating Income (Loss)",
+        "description": "Amount of operating income (loss) attributable to disposal group, including, but not limited to, discontinued operation.",
+        "example_ciks": [
+          "0000004281",
+          "0000029905",
+          "0000031791",
+          "0000051143",
+          "0000062996"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 47,
+        "status": "observed_candidate",
+        "statement_verified": false
+      },
+      {
+        "tag": "us-gaap:SegmentReportingInformationOperatingIncomeLoss",
+        "label": "Segment Reporting Information, Operating Income (Loss) (Deprecated 2011-01-31)",
+        "description": "Amount of income or loss for the reportable segment before unusual Items, equity method income or loss, income taxes, and extraordinary items.",
+        "example_ciks": [
+          "0000004977",
+          "0000006951",
+          "0000010795",
+          "0000018230",
+          "0000029905"
+        ],
+        "currencies": [
+          "USD"
+        ],
+        "company_count": 30,
+        "status": "observed_candidate",
+        "statement_verified": false
+      }
+    ]
+  }
+}

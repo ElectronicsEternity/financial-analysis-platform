@@ -1,0 +1,82 @@
+<section class="guide-section" id="operating-margin-walkthrough" aria-labelledby="operating-margin-walkthrough-heading">
+    <div class="guide-section-heading">
+        <h2 id="operating-margin-walkthrough-heading">Operating margin</h2>
+    </div>
+    <div class="guide-walkthrough-grid">
+        <section class="guide-section guide-card" id="formula" aria-labelledby="formula-heading">
+            <h3 id="formula-heading">Formula</h3>
+            <div class="guide-formula"><strong>TTM operating margin = (TTM operating income &divide; TTM revenue) &times; 100</strong></div>
+            <p>TTM means trailing twelve months. Nvesto sums operating income and revenue separately over the same four consecutive fiscal quarters, then divides the totals. The result is displayed to two decimal places. Fiscal quarters follow the company’s reporting calendar.</p>
+        </section>
+
+        <section class="guide-section guide-card" id="inputs" aria-labelledby="inputs-heading">
+            <h3 id="inputs-heading">Income statement inputs</h3>
+            <p>The SEC calculation reads the company’s reported income statement totals from SEC Company Facts. It uses one tag per metric across all four quarters in the same reporting currency. Nvesto checks the fiscal start and end, filing date, filing identifier and currency before using a fact. When more than one revenue tag is available, it checks them in the order shown.</p>
+            <div class="detail-table-scroll">
+                <table class="guide-source-table">
+                    <thead>
+                        <tr><th scope="col">Input</th><th scope="col">U.S. GAAP tags</th><th scope="col">IFRS tags</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Revenue</th>
+                            <td><code>Revenues</code><br><code>RevenueFromContractWithCustomerExcludingAssessedTax</code><br><code>RevenueFromContractWithCustomerIncludingAssessedTax</code><br><code>SalesRevenueNet</code></td>
+                            <td><code>Revenue</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Operating income</th>
+                            <td><code>OperatingIncomeLoss</code></td>
+                            <td><code>ProfitLossFromOperatingActivities</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="guide-note">Nvesto uses the reported consolidated revenue total and operating profit or loss. Net interest income, net income, EBIT and adjusted operating profit are excluded from these inputs. Each quarter needs a finite operating income and positive revenue. Operating income can be negative.</p>
+        </section>
+
+        <section class="guide-section guide-card" id="missing-quarters" aria-labelledby="missing-quarters-heading">
+            <h3 id="missing-quarters-heading">When a full TTM is unavailable</h3>
+            <dl>
+                <div>
+                    <dt>A quarter is available only through cumulative filings</dt>
+                    <dd>
+                        Nvesto can subtract the preceding year-to-date total from the newer one if both use the same fiscal start date, currency and tag, and the difference covers one quarter. For Q4, this is the full-year total minus the first nine months.
+                        <div class="guide-formula">If full-year operating income is $100 million and the first nine months total $75 million, <strong>Q4 operating income is $100 million &minus; $75 million = $25 million.</strong></div>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Fewer than four usable quarters</dt>
+                    <dd>The TTM margin shows <strong>N/A</strong>. Nvesto requires the latest four consecutive quarters and leaves gaps visible. The SEC TTM also requires a period end within 190 days of the analysis. Available annual amounts stay in their own fiscal-year rows. The app does not annualize partial results or substitute a full-year figure for TTM.</dd>
+                </div>
+                <div>
+                    <dt>Local Yahoo Finance fallback</dt>
+                    <dd>The local app can use Yahoo Finance for missing amounts in the same reporting currency and fiscal period. If the SEC margin is unavailable, the app can use a margin calculated from a complete set of Yahoo Finance inputs for the same TTM period. Yahoo inputs are <em>Operating Income</em> or <em>Operating Income As Reported</em>, with the first usable revenue line from <em>Total Revenue</em>, <em>Revenue</em>, <em>Operating Revenue</em>, <em>Net Revenue</em>, <em>Total Operating Revenue</em> or <em>Total Operating Revenues</em>. Production shows N/A when SEC coverage is incomplete.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="guide-section guide-card" id="worked-example" aria-labelledby="worked-example-heading">
+            <h3 id="worked-example-heading">Ciena worked example</h3>
+            <p>Four fiscal quarters ending October 31, 2026. Amounts are shown in USD millions.</p>
+            <div class="detail-table-scroll">
+                <table class="guide-source-table">
+                    <thead>
+                        <tr><th scope="col">Quarter ended</th><th scope="col">Revenue ($M)</th><th scope="col">Operating income ($M)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Jan 31, 2026</th><td>1,427.042</td><td>189.412</td></tr>
+                        <tr><th scope="row">May 2, 2026</th><td>1,570.739</td><td>237.871</td></tr>
+                        <tr><th scope="row">Aug 1, 2026</th><td>1,671.129</td><td>301.179</td></tr>
+                        <tr><th scope="row">Oct 31, 2026</th><td>1,797.581</td><td>237.024</td></tr>
+                    </tbody>
+                    <tfoot>
+                        <tr><th scope="row">TTM total</th><td><strong>6,466.491</strong></td><td><strong>965.486</strong></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="guide-formula"><strong>965.486 &divide; 6,466.491 &times; 100 = 14.93%</strong></div>
+            <p>The final quarter can be checked by subtracting the first nine months from the full year. For operating income, $965.486M &minus; $728.462M = $237.024M.</p>
+            <p class="guide-note"><a class="text-button" href="https://www.sec.gov/Archives/edgar/data/936395/000162828026078523/cien-20261031.htm">Ciena FY2026 10-K</a> &middot; <a class="text-button" href="https://www.sec.gov/Archives/edgar/data/936395/000162828026060361/0001628280-26-060361-index.htm">Ciena Q3 2026 10-Q</a></p>
+        </section>
+    </div>
+</section>

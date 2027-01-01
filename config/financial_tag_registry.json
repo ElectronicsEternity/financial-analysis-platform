@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "policy": "Observed tags are not accepted mappings. New concepts require a documented interpretation and evidence-backed mapping decision.",
+  "concepts": {
+    "annual_diluted_eps": {
+      "status": "active",
+      "tag": "us-gaap:EarningsPerShareDiluted",
+      "unit": "USD/shares",
+      "period": "Annual 10-K/10-K/A, 350–380 days",
+      "interpretation": "Annual diluted earnings per share; latest filing revision as of analysis date.",
+      "evidence": "Existing SEC EPS integration and live Apple, Microsoft and Nvidia checks."
+    },
+    "annual_revenue": {
+      "status": "candidate",
+      "candidate_tags": [
+        "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "us-gaap:Revenues",
+        "us-gaap:SalesRevenueNet"
+      ],
+      "interpretation": "Consolidated company revenue for a full financial year. Candidate list is not an automatic fallback order.",
+      "evidence": "Standalone Apple/Nvidia historical check; broad coverage not established."
+    },
+    "annual_operating_income": {
+      "status": "candidate",
+      "candidate_tags": [
+        "us-gaap:OperatingIncomeLoss"
+      ],
+      "interpretation": "Consolidated operating income for the full financial year; do not substitute net income or pretax income."
+    }
+  },
+  "discovery_catalog": "config/financial_tag_candidates.json",
+  "last_discovery_run": {
+    "as_of": "2026-11-04",
+    "companies": 515,
+    "successful": 515,
+    "failed": 0,
+    "source_report": "data/sec/discovery/2026-11-04/summary.json"
+  }
+}

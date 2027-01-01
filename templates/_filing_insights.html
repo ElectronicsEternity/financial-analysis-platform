@@ -1,0 +1,24 @@
+{% if filing_insights_enabled %}
+<section class="filing-insights" data-filing-insights="{{ disclosure_category }}" data-filing-ticker="{{ result.ticker }}">
+    <div class="section-heading"><h3>Filing insights</h3><button type="button" class="button small filing-refresh">{{ 'Check latest filing' if insights else 'Load filing insights' }}</button></div>
+    <p class="filing-status muted" role="status" aria-live="polite">{% if insights %}{{ insights.filing.form }} · Period ending {{ insights.filing.report_date }} · Filed {{ insights.filing.filed }}{% else %}Interpret the latest SEC report once, then reuse the saved insights.{% endif %}</p>
+    {% if insights %}
+    <p class="filing-provenance muted"><a href="{{ insights.filing.source_url }}" target="_blank" rel="noopener noreferrer">SEC report</a></p>
+    {% for finding in insights.categories[disclosure_category] %}
+    <details class="disclosure-card">
+        <summary>{{ finding.title }}</summary>
+        <div class="disclosure-body">
+            <p class="disclosure-meta muted">{{ finding.period }} · {{ {'reported_event':'Reported update', 'reported_condition':'Current situation', 'accounting_policy':'How figures are recorded', 'hypothetical_risk':'Possible risk', 'forecast':'Company outlook'}.get(finding.disclosure_type, 'Reported information') }}{% if finding.interpretation_basis == 'inference' %} · AI interpretation{% endif %}</p>
+            <p class="disclosure-question">What happened?</p><p>{{ finding.summary }}</p><p class="disclosure-question">Why does it matter?</p><p class="disclosure-meaning">{{ finding.why_it_matters }}</p>
+            {% if finding.get('reused') %}<p class="muted">Reused unchanged disclosure. Original interpretation: period ending {{ finding.interpretation_filing.report_date }}.</p>{% endif %}
+            <details class="disclosure-evidence"><summary>Supporting excerpts</summary>
+                {% for evidence in finding.evidence %}<blockquote>{{ evidence.excerpt }}</blockquote><a href="{{ evidence.source_url }}" target="_blank" rel="noopener noreferrer">{{ evidence.heading }}{% if evidence.historical %} · Previous filing, {{ evidence.filed }}{% endif %}</a>{% endfor %}
+            </details>
+            {% if finding.limitations %}<p class="disclosure-question">What remains unclear?</p><ul class="disclosure-limits muted">{% for note in finding.limitations %}<li>{{ note }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+    </details>
+    {% else %}<p class="availability-note">No material findings were selected for this category. This does not establish that none exist.</p>{% endfor %}
+    <details class="filing-notes muted"><summary>Scope and availability</summary><p>AI interpretations explain disclosures; they do not change the financial calculations or screening labels.</p><p>Saved interpretations are reused until a different filing or analysis version is found. Changed sections are reviewed with related context.</p><ul>{% for note in insights.limitations %}<li>{{ note }}</li>{% endfor %}{% for note in insights.source_gaps %}<li>{{ note }}</li>{% endfor %}</ul></details>
+    {% endif %}
+</section>
+{% endif %}

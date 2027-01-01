@@ -1,0 +1,10 @@
+{% set guide_page = request.endpoint == 'how_it_works' %}
+<header class="app-header">
+    <div class="brand-mark" aria-hidden="true">FA</div>
+    <div>{% if guide_page %}<p class="app-title">Financial Analysis</p>{% else %}<h1>Financial Analysis</h1>{% endif %}<p class="muted">{{ "Calculations & definitions" if guide_page else "Company comparison" }}</p></div>
+    <nav class="app-navigation" aria-label="Main navigation">
+        <a class="nav-link {% if request.endpoint == 'home' %}current{% endif %}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %} href="{{ url_for('home', token=token) if token else url_for('home') }}">Comparison</a>
+        <a class="nav-link {% if guide_page %}current{% endif %}" {% if guide_page %}aria-current="page"{% endif %} href="{{ url_for('how_it_works', token=token) if token else url_for('how_it_works') }}">How it works</a>
+    </nav>
+    <button type="button" class="button quiet theme-button" id="themeToggle" onclick="toggleDarkMode()" aria-pressed="false">Dark mode</button>
+</header>

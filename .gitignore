@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.log
+
+# Runtime SEC snapshots, observed tags and experiment outputs stay local.
+data/
+output/
+
+# Local credentials and registry artifacts
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+.env.local

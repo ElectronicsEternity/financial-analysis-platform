@@ -1,0 +1,8 @@
+flask
+yfinance
+requests
+openai>=2.33.0
+python-dotenv
+beautifulsoup4
+filelock
+jsonschema
